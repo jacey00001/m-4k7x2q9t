@@ -155,7 +155,11 @@ function ajustaHoja() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', ajustaHoja); visualViewport.addEventListener('scroll', ajustaHoja); }
 // Con una hoja abierta, la página de detrás no se mueve: solo se desplaza la hoja, y solo si no cabe.
-$('#hoja').addEventListener('touchmove', (ev) => { const d = $('#hoja > div'); if (!d || !d.contains(ev.target) || d.scrollHeight <= d.clientHeight) ev.preventDefault(); }, { passive: false });
+$('#hoja').addEventListener('touchmove', (ev) => {
+  const d = $('#hoja > div'), t = ev.target;
+  if (t.tagName === 'TEXTAREA' && t.scrollHeight > t.clientHeight) return;  // una nota larga se puede seguir recorriendo con el dedo
+  if (!d || !d.contains(t) || d.scrollHeight <= d.clientHeight) ev.preventDefault();
+}, { passive: false });
 // iOS mueve la página de detrás al abrir el teclado: al cerrar la hoja vuelve a donde estaba.
 function cierraHoja() { if (!$('#hoja').hidden) window.scrollTo(0, hoja.y); $('#hoja').hidden = true; $('#hoja').innerHTML = ''; }
 function confirma(titulo, texto, boton, alAceptar) {
@@ -505,7 +509,7 @@ async function pintaMapa() {
   // Los garajes del buscador van en pequeño y debajo, para que no tapen a los contactos con datos. Los favoritos llevan borde dorado.
   for (const k in PINES) delete PINES[k];
   for (const l of todos().filter((x) => x.lat && enSeg(x)).sort((a, b) => pinMenor(b) - pinMenor(a) || !!a.fav - !!b.fav))
-    PINES[l.id] = L.circleMarker([l.lat, l.lng], estiloPin(l)).addTo(MAPA).bindPopup(() => globo(lead(l.id) || l), { maxWidth: 260, autoPanPaddingTopLeft: [56, 10] });
+    PINES[l.id] = L.circleMarker([l.lat, l.lng], estiloPin(l)).addTo(MAPA).bindPopup(() => globo(lead(l.id) || l), { maxWidth: Math.min(260, MAPA.getSize().x - 108), autoPanPaddingTopLeft: [56, 10] });
 }
 
 V.murales = () => `<a class="atras" href="#/mas">← Volver</a><h1>Mis murales</h1>
