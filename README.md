@@ -108,7 +108,7 @@ The workflow has not been run yet; it was written here and needs a first run on 
 
 ## Where her data lives
 
-Everything she writes (visits, notes, photos, people, the "No contactar" list) stays in her phone's browser storage. Nothing is uploaded. Ajustes has "Guardar una copia" and "Recuperar una copia"; the app reminds her monthly.
+Everything she writes (visits, notes, photos, people, the "No contactar" list) stays in her phone's browser storage. Nothing is uploaded. Ajustes has "Guardar una copia" and "Recuperar una copia"; the app reminds her when her last copy is more than seven days old.
 
 ## Things that reach the internet
 

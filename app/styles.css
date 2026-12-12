@@ -37,7 +37,7 @@ p { margin: 0 0 10px; }
 a { color: var(--tinta); }
 small, .peq { font-size: 13px; color: var(--suave); }
 .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.atras { display: inline-block; margin-bottom: 6px; font-size: 12px; text-decoration: none; text-transform: uppercase; letter-spacing: .1em; }
+.atras { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 -8px -16px; padding: 0 32px 0 16px; font-size: 12px; text-decoration: none; text-transform: uppercase; letter-spacing: .1em; }
 
 /* Banda de las cuatro pantallas principales: cada una lleva una obra suya y termina en goteo de pintura. */
 .banda { margin: -16px -16px 6px; padding: calc(18px + env(safe-area-inset-top)) 16px 36px; color: #fff; position: relative;
@@ -83,7 +83,7 @@ small, .peq { font-size: 13px; color: var(--suave); }
 .embudo { margin-bottom: 12px; }
 #nav a.pendiente { position: relative; }
 #nav a.pendiente::after { content: ""; position: absolute; top: 2px; left: calc(50% + 8px); width: 9px; height: 9px; border-radius: 50%; background: var(--fuego); }
-input[type=date] { width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px; min-height: 46px; }
+input[type=date] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; box-sizing: border-box; width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px; min-height: 46px; }
 
 /* listas de favoritos y sugerencias */
 .lista10 { border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
@@ -162,8 +162,10 @@ ul.log li:last-child { border-bottom: 0; }
 #hoja > div { background: var(--fondo); width: 100%; max-width: 540px; max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0;
   padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
 #hoja h3 { margin: 0 0 8px; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; }
-#aviso { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--tinta);
-  color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 20; max-width: 90vw; text-align: center; }
+#aviso { position: fixed; left: 50%; bottom: calc(var(--alto-nav, calc(66px + env(safe-area-inset-bottom))) + 12px); transform: translateX(-50%); background: var(--tinta);
+  color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 20; max-width: 90vw; text-align: center; pointer-events: none; }
+/* en la ficha de un contacto, por encima de la barra Llamar / Escribir / Cómo llegar */
+html:has(.barra-accion) #aviso { bottom: calc(var(--alto-nav, calc(66px + env(safe-area-inset-bottom))) + 84px); }
 
 /* hojas imprimibles */
 .hoja-a4 { background: #fff; color: #000; padding: 28px; border: 1px solid var(--linea); border-radius: 6px; font-size: 14.5px; line-height: 1.5; }
@@ -261,6 +263,9 @@ body { background: var(--salpica-a, none) right -120px top 230px / 240px no-repe
    Solo móvil (iPhone): barra fija para el pulgar, zonas seguras y gestos
    ===================================================================== */
 html { -webkit-tap-highlight-color: transparent; }
+html { min-height: calc(100% + env(safe-area-inset-top)); }   /* si la página es corta, iOS deja la barra de pestañas flotando encima del borde */
+/* con el teclado abierto, la barra de pestañas y la de acciones suben y tapan lo que escribe: se esconden mientras tanto */
+html:has(main :is(input:is([type=text], [type=tel], [type=email], [type=number], [type=search]), textarea, [contenteditable="true"]):focus) :is(#nav, .barra-accion) { display: none; }
 body { overscroll-behavior-y: none; }
 a, button, label, .chip, .bt, .seg, .ab, .est { touch-action: manipulation; }
 #nav, .bt, .chip, .seg, .ab, .est, .pl, .banda { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -269,6 +274,7 @@ main { padding-top: calc(16px + env(safe-area-inset-top)); }
 .banda { margin-top: calc(-16px - env(safe-area-inset-top)); }
 .sin-banda body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--spray); z-index: 6; }
 #mapa { height: calc(100dvh - 440px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+@media print { html.sin-banda body::before { display: none; } main { padding-top: 0; } }
 
 .barra-accion { position: fixed; left: 0; right: 0; bottom: var(--alto-nav, calc(66px + env(safe-area-inset-bottom))); z-index: 4; display: flex; gap: 8px;
   padding: 8px 12px; background: rgba(255, 255, 255, .97); border-top: 1.5px solid var(--linea); }
@@ -280,6 +286,7 @@ main { padding-top: calc(16px + env(safe-area-inset-top)); }
 .ab.off { opacity: .32; }
 .ab:active, .bt:active, .chip:active, .seg:active { transform: scale(.97); }
 .hueco-barra { height: 82px; }
+.bt[hidden] { display: none; }
 .atajos { margin: 4px 0 6px; }
 .atajos .chip { text-decoration: none; display: inline-flex; align-items: center; }
 .marca { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--linea-suave); margin: 0; text-transform: none; letter-spacing: 0; color: var(--tinta); font-size: 15px; }

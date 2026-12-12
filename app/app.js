@@ -6,6 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fecha = (s) => (s ? s.split('-').reverse().join('/') : '');
+const deIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };  // «AAAA-MM-DD» como día local, no UTC
 const masDias = (n, desde = new Date()) => { const d = new Date(desde); d.setDate(d.getDate() + n); return iso(d); };
 const norm = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const cpDe = (s) => (String(s || '').match(/\b08\d{3}\b/) || [''])[0];
@@ -41,9 +42,16 @@ const bd = {
       r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error);
     }));
   },
-  async op(almacen, modo, fn) {
-    const d = await this.abrir();
-    return new Promise((ok, mal) => { const t = d.transaction(almacen, modo); const q = fn(t.objectStore(almacen)); t.oncomplete = () => ok(q && q.result); t.onerror = () => mal(t.error); });
+  async op(almacen, modo, fn, otra = true) {
+    try {
+      const d = await this.abrir();
+      return await new Promise((ok, mal) => { const t = d.transaction(almacen, modo); const q = fn(t.objectStore(almacen)); t.oncomplete = () => ok(q && q.result); t.onerror = () => mal(t.error); t.onabort = () => mal(t.error || new Error('abortada')); });
+    } catch (e) {
+      // iOS a veces pierde la conexión tras mucho rato en segundo plano: se abre otra y se reintenta una vez.
+      this._p = null;
+      if (otra) return this.op(almacen, modo, fn, false);
+      throw e;
+    }
   },
   leer: (a, k) => bd.op(a, 'readonly', (s) => s.get(k)),
   guardar: (a, k, v) => bd.op(a, 'readwrite', (s) => s.put(v, k)),
@@ -63,7 +71,13 @@ let E = NUEVO_ESTADO();
 let CATALOGO = [];
 let DATOS_FECHA = '', SEMILLA_FECHA = '';
 const fotos = {};
-const guardar = () => bd.guardar('kv', 'estado', E);
+let SIN_LEER = false;  // si no se pudo leer lo guardado, no se escribe encima un estado vacío
+function avisoGuardar(t) { if (Date.now() - (avisoGuardar.t || 0) > 20000) { avisoGuardar.t = Date.now(); aviso(t); } }
+const guardar = () => {
+  if (SIN_LEER) { avisoGuardar('No se puede guardar. Cierra la app y vuelve a abrirla'); return Promise.resolve(false); }
+  return bd.guardar('kv', 'estado', E).then(() => true, () => { avisoGuardar('No se pudo guardar. Cierra la app y vuelve a abrirla'); return false; });
+};
+const mezcla = (g) => { const n = NUEVO_ESTADO(); return { ...n, ...g, ajustes: { ...n.ajustes, ...g.ajustes, oferta: { ...n.ajustes.oferta, ...(g.ajustes || {}).oferta } } }; };
 
 // ---------- leads: catálogo + lo que ella ha anotado ----------
 const BASE = () => ({ etapa: 'nuevo', log: [], solicitud: null, seguimientos: 0, proxima: null, personas: [], notas: '', descartado: false });
@@ -230,7 +244,7 @@ V.favoritos = () => {
       <div class="fila" style="margin-top:10px"><button class="bt pri" data-a="exporta">Guardar copia</button><button class="bt sec" data-a="copia-luego">Ahora no</button></div></div>` : ''}
     <p class="peq embudo">${e.contactar.length} por contactar → ${cuenta('esperando')} esperando → ${cuenta('solicitud')} contestaron → ${cuenta('propuesta')} con propuesta → ${cuenta('ganado')} ganados</p>
     ${cuerpo}
-    ${DATOS_FECHA ? `<p class="peq" style="margin-top:14px">Oportunidades actualizadas el ${fecha(DATOS_FECHA)}.</p>` : ''}
+    ${DATOS_FECHA ? `<p class="peq" style="margin-top:14px">Oportunidades actualizadas el ${esc(fecha(DATOS_FECHA))}.</p>` : ''}
     ${falta.length ? `<p class="peq">Para empezar, añade ${falta.join(' y ')} en <a href="#/mas">Más</a>.</p>` : ''}
 `;
 };
@@ -247,7 +261,7 @@ V.lead = (id) => {
   const contactable = !bloq && !(particular && !abierto);
   const plantilla = l.etapa === 'propuesta' ? 'propuesta' : abierto ? 'respuesta' : l.etapa === 'esperando' ? 'recordatorio' : 'consulta';
   const fechaProx = (texto) => `<label for="prox">${texto}</label><input id="prox" type="date" value="${esc(l.proxima || '')}">
-    ${l.proxima ? `<a class="bt sec" data-a="calendario" href="${esc(enlaceCalendario(l))}" download="seguimiento.ics" style="margin-top:8px">Añadir al calendario</a>` : ''}`;
+    <a class="bt sec" data-a="calendario" href="${esc(urlCalendario(l))}" style="margin-top:8px"${l.proxima ? '' : ' hidden'}>Añadir al calendario</a>`;
 
   let bloque = '';
   if (bloq) bloque = `<div class="nota rojo">No contactar. Esta organización pidió que no la contactes o la marcaste así. No se puede deshacer.</div>`;
@@ -255,7 +269,7 @@ V.lead = (id) => {
     bloque = `<div class="nota ${l.etapa === 'ganado' ? 'verde' : 'gris'}">${l.etapa === 'ganado' ? 'Encargo ganado.' : 'Dado por perdido.'}</div>
       <button class="bt sec" data-a="etapa" data-e="esperando">Volver a seguimiento</button>`;
   } else if (abierto) {
-    bloque += `<h2>Te han contestado</h2><p class="peq">El ${fecha(l.solicitud.f)} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>${fechaProx('Próximo paso')}`;
+    bloque += `<h2>Te han contestado</h2><p class="peq">El ${esc(fecha(l.solicitud.f))} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>${fechaProx('Próximo paso')}`;
     if (l.etapa === 'solicitud') bloque += `<button class="bt pri" data-a="etapa" data-e="propuesta" style="margin-top:12px">He enviado la propuesta</button>`;
     bloque += `<div class="fila" style="margin-top:8px"><button class="bt sec" data-a="etapa" data-e="ganado">Ganado</button><button class="bt sec" data-a="etapa" data-e="perdido">Perdido</button></div>`;
   } else {
@@ -267,7 +281,7 @@ V.lead = (id) => {
         <button class="bt pri" data-a="apunta">Apuntar contacto</button>`;
     } else if (l.etapa === 'esperando') {
       const ult = l.log.find((x) => x.f);
-      bloque += `<h2>Seguimiento</h2><p class="peq">Esperando respuesta${ult ? ` desde el ${fecha(ult.f)}` : ''}. Seguimientos hechos: ${l.seguimientos || 0}.</p>
+      bloque += `<h2>Seguimiento</h2><p class="peq">Esperando respuesta${ult ? ` desde el ${esc(fecha(ult.f))}` : ''}. Seguimientos hechos: ${l.seguimientos || 0}.</p>
         ${hoy >= (l.proxima || '9999') ? `<div class="nota">Toca hacer seguimiento.</div>` : ''}${fechaProx('Próximo seguimiento')}
         <button class="bt pri" data-a="apunta" style="margin-top:12px">Apuntar seguimiento</button>`;
     }
@@ -285,7 +299,7 @@ V.lead = (id) => {
   return `<a class="atras" href="#" data-a="atras">← Volver</a>
     <div class="cab"><h1>${esc(l.nombre)}</h1>${bloq ? '' : estrella(l)}</div>
     <p class="peq">${esc(TIPOS[l.tipo] || '')}${l.zona ? ' · ' + esc(l.zona) : ''} · <span class="pl ${COLOR_ETAPA[l.etapa]}">${esc(ETAPAS[l.etapa])}</span></p>
-    ${l.fotoId && fotos[l.fotoId] ? `<img class="foto" src="${fotos[l.fotoId]}" alt="Foto del lugar">` : ''}
+    ${l.fotoId && fotos[l.fotoId] ? `<img class="foto" src="${esc(fotos[l.fotoId])}" alt="Foto del lugar">` : ''}
     ${l.porQue ? `<p>${esc(l.porQue)}</p>` : ''}
     ${m ? `<div class="nota verde">Cerca de tu mural «${esc(m.titulo)}». Menciónalo cuando hables con ellos.</div>` : ''}
     <div class="caja"><dl>
@@ -296,7 +310,7 @@ V.lead = (id) => {
       ${l.superficie ? `<dt>Superficie</dt><dd>${esc(SUPERFICIES[l.superficie])}${l.tam ? ' · ' + esc(TAMS[l.tam]) : ''}${l.pintadas ? ' · con pintadas' : ''}</dd>` : ''}
     </dl></div>
     <div class="chips atajos">
-      ${l.lat ? `<a class="chip" href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>` : ''}
+      ${l.lat ? `<a class="chip" href="${esc(calle360(l))}" target="_blank" rel="noopener">Ver la calle</a>` : ''}
       ${l.instagram ? `<a class="chip" href="${igUrl(l)}" target="_blank" rel="noopener" data-a="espera" data-id="${esc(l.id)}" data-canal="Instagram">Instagram</a>`
         : `<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona instagram')}" target="_blank" rel="noopener">Buscar Instagram</a>`}
       <a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar web</a>
@@ -305,16 +319,16 @@ V.lead = (id) => {
     <h2>Notas</h2>
     <textarea id="notas" placeholder="Horario, con quién hablaste, ideas para el mural">${esc(l.notas)}</textarea>
     <details${l.personas.length ? ' open' : ''}><summary>Personas (${l.personas.length})</summary>
-    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${fecha(p.f)}</span> <a href="#" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
+    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${esc(fecha(p.f))}</span> <a href="#" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
     ${!bloq && l.responsable && !l.personas.length ? `<p class="peq">Su web publica quién es la persona responsable. Mírala en la fuente y añádela aquí cuando hables con ella.</p>` : ''}
     ${bloq ? '' : `<button class="bt sec" data-a="persona">Añadir una persona</button>`}</details>
-    <details><summary>Historial (${l.log.length})</summary><div class="caja">${l.log.length ? `<ul class="log">${l.log.map((x) => `<li>${fecha(x.f)} · ${esc(x.t)}${x.n ? '<br><span class="peq">' + esc(x.n) + '</span>' : ''}</li>`).join('')}</ul>` : '<span class="peq">Todavía no has hecho nada con este contacto.</span>'}</div></details>
+    <details><summary>Historial (${l.log.length})</summary><div class="caja">${l.log.length ? `<ul class="log">${l.log.map((x) => `<li>${esc(fecha(x.f))} · ${esc(x.t)}${x.n ? '<br><span class="peq">' + esc(x.n) + '</span>' : ''}</li>`).join('')}</ul>` : '<span class="peq">Todavía no has hecho nada con este contacto.</span>'}</div></details>
     <details><summary>Más sobre este contacto</summary>
       <p class="peq">${s.pts} puntos: ${s.razones.map(([p, t]) => esc(t.toLowerCase())).join(', ') || 'sin señales todavía'}.</p>
-      ${l.origenTxt ? `<p class="peq">Fuente: ${esc(l.origenTxt)}${l.visto ? ` En tu lista desde el ${fecha(l.visto)}.` : ''}${(l.fuente || []).map((u) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver</a>`).join('')}</p>`
-        : !l.propio && !bloq ? `<p class="peq">Datos publicados por la propia organización, leídos el ${fecha(SEMILLA_FECHA)}. Compruébalos en su web antes de usarlos.
+      ${l.origenTxt ? `<p class="peq">Fuente: ${esc(l.origenTxt)}${l.visto ? ` En tu lista desde el ${esc(fecha(l.visto))}.` : ''}${(l.fuente || []).map((u) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver</a>`).join('')}</p>`
+        : !l.propio && !bloq ? `<p class="peq">Datos publicados por la propia organización, leídos el ${esc(fecha(SEMILLA_FECHA))}. Compruébalos en su web antes de usarlos.
         ${(l.fuente || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Fuente ${i + 1}</a>`).join('')}</p>` : ''}
-      ${l.nota ? `<p class="peq">${esc(l.nota)}</p>` : ''}
+      ${l.nota && l.origen ? `<p class="peq">${esc(l.nota)}</p>` : ''}
       ${bloq ? '' : `<p class="peq"><a href="#" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>
       ${l.etapa === 'nuevo' ? `<button class="bt sec" data-a="descarta">${l.descartado ? 'Volver a mostrar en sugerencias' : 'No me interesa (quitar de sugerencias)'}</button>` : ''}
       <button class="bt peligro" data-a="nocontactar">Me han pedido que no les contacte</button>`}
@@ -324,15 +338,26 @@ V.lead = (id) => {
 };
 
 // ================= 3. seguimiento en el calendario del teléfono (.ics) =================
-function enlaceCalendario(l) {
-  const dia = (l.proxima || iso()).replace(/-/g, ''), fin = masDias(1, new Date(l.proxima || iso())).replace(/-/g, '');
+function textoCalendario(l) {
+  const dia = (l.proxima || iso()).replace(/-/g, ''), fin = masDias(1, deIso(l.proxima || iso())).replace(/-/g, '');
   const limpia = (t) => String(t || '').replace(/[\;,]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
   const titulo = (l.etapa === 'propuesta' ? 'Propuesta: ' : l.etapa === 'solicitud' ? 'Responder a ' : 'Seguimiento: ') + l.nombre;
-  const detalle = [l.telefono && 'Tel. ' + l.telefono, l.emails && l.emails[0], location.origin + location.pathname + '#/lead/' + l.id].filter(Boolean).join('\n');
+  const detalle = [l.telefono && 'Tel. ' + l.telefono, l.emails && l.emails[0]].filter(Boolean).join('\n');  // sin enlace a la app: desde el Calendario abriría Safari, que no tiene sus datos
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Murales clientes//ES', 'BEGIN:VEVENT', `UID:${l.id}-${dia}@murales`, `DTSTAMP:${dia}T080000Z`,
-    `DTSTART;VALUE=DATE:${dia}`, `DTEND;VALUE=DATE:${fin}`, `SUMMARY:${limpia(titulo)}`, `DESCRIPTION:${limpia(detalle)}`, l.direccion ? `LOCATION:${limpia(l.direccion.split(';')[0])}` : '',
+    `DTSTART;VALUE=DATE:${dia}`, `DTEND;VALUE=DATE:${fin}`, `SUMMARY:${limpia(titulo)}`, detalle ? `DESCRIPTION:${limpia(detalle)}` : '', l.direccion ? `LOCATION:${limpia(l.direccion.split(';')[0])}` : '',
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${limpia(titulo)}`, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  return ics;
+}
+// El evento se deja en la caché y el service worker lo sirve en «seguimiento.ics» (sin datos del contacto en la dirección).
+// iOS solo muestra «Añadir al calendario» si el toque navega a un archivo text/calendar del mismo sitio.
+const urlCalendario = (l) => 'seguimiento.ics?d=' + (l.proxima || '').replace(/-/g, '');
+function preparaCalendario(l) {
+  if (!l || !l.proxima || !window.caches) return Promise.resolve();
+  const clave = l.id + '|' + l.proxima + '|' + l.etapa;
+  if (preparaCalendario.listo === clave) return Promise.resolve();
+  preparaCalendario.listo = null; preparaCalendario.pide = clave;
+  const r = new Response(textoCalendario(l), { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } });
+  return caches.open('murales-cal').then((c) => c.put('seguimiento.ics', r)).then(() => { if (preparaCalendario.pide === clave) preparaCalendario.listo = clave; }, () => {});
 }
 
 // ================= 4. ruta de visitas en Google Maps =================
@@ -356,10 +381,14 @@ function espera(id, canal) { try { localStorage.setItem('pendiente', JSON.string
 function preguntaPendiente() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem('pendiente') || 'null'); } catch (e) { p = null; }
-  if (!p || document.hidden || Date.now() - p.t < 2500 || !$('#hoja').hidden) return;
-  localStorage.removeItem('pendiente');
+  if (!p || document.hidden || !$('#hoja').hidden) return;
+  const falta = 2500 - (Date.now() - p.t);
+  if (falta > 0) { clearTimeout(preguntaPendiente.t); preguntaPendiente.t = setTimeout(preguntaPendiente, falta + 100); return; }  // demasiado pronto: se vuelve a mirar luego
+  if (Date.now() - p.t > 6 * 3600e3) return localStorage.removeItem('pendiente');
   const l = lead(p.id);
-  if (!l || bloqueado(l) || Date.now() - p.t > 6 * 3600e3) return;
+  if (!l) return;  // la lista aún no ha cargado: se pregunta al terminar inicio()
+  localStorage.removeItem('pendiente');
+  if (bloqueado(l)) return;
   const pregunta = p.canal === 'Llamada' ? `¿Has hablado con ${l.nombre}?` : p.canal === 'Instagram' ? `¿Has escrito o comentado a ${l.nombre}?` : `¿Has enviado el mensaje a ${l.nombre}?`;
   hoja(`<h3>${esc(pregunta)}</h3><p class="peq">Si lo apuntas, pasará a Seguimiento con fecha para volver a contactar.</p>
     <textarea id="h-nota" placeholder="Qué te han dicho (opcional)"></textarea>
@@ -378,7 +407,7 @@ const interruptor = (clave, texto) => `<button type="button" class="chip${FORM[c
 V.calle = () => {
   FORM = { tipo: 'comunidad', superficie: '', tam: '', pintadas: false, noticia: false, referido: false, ...FORM };
   return `${banda('Lo vi en la calle', '', 'calle')}<p class="peq">Una puerta de garaje con pintadas, una pared grande, un local que abre pronto.</p>
-    ${FORM.foto ? `<img class="foto" src="${FORM.foto}" alt="Foto tomada">` : ''}
+    ${FORM.foto ? `<img class="foto" src="${esc(FORM.foto)}" alt="Foto tomada">` : ''}
     <label class="fotozona" for="foto"><span style="font-size:26px">📷</span><span>${FORM.foto ? 'Cambiar la foto' : 'Hacer una foto'}</span></label>
     <input id="foto" type="file" accept="image/*" capture="environment" hidden>
     <button class="bt sec" data-a="ubicacion" type="button">📍 Usar mi ubicación</button>
@@ -431,7 +460,7 @@ function globo(l) {
   return `${cab}${l.direccion ? '<br>' + esc(l.direccion.split(';')[0]) : ''}${l.telefono ? '<br>Tel. ' + esc(l.telefono) : ''}${l.emails && l.emails[0] ? '<br>' + esc(l.emails[0]) : ''}
     <br><button class="bt sec fav-globo" data-a="fav" data-id="${esc(l.id)}">${l.fav ? '★ En favoritos' : '☆ Añadir a favoritos'}</button>
     <span class="pl ${COLOR_ETAPA[l.etapa]}">${esc(ETAPAS[l.etapa])}</span>
-    <br><a href="#/lead/${esc(l.id)}">Abrir ficha</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>${l.instagram ? ` · <a href="${igUrl(l)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
+    <br><a href="#/lead/${esc(l.id)}">Abrir ficha</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat + ',' + l.lng)}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="${esc(calle360(l))}" target="_blank" rel="noopener">Ver la calle</a>${l.instagram ? ` · <a href="${igUrl(l)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
 }
 const pinMenor = (l) => ['aparcamientos', 'garajes'].includes(l.origen) && l.etapa === 'nuevo' && !l.fav;
 const estiloPin = (l) => ({ radius: pinMenor(l) ? 5 : l.fav ? 10 : 9, color: l.fav ? '#e8c24a' : '#fff', weight: l.fav ? 4 : pinMenor(l) ? 1 : 2, fillColor: COLOR_PIN(l), fillOpacity: pinMenor(l) ? 0.7 : 0.95 });
@@ -462,14 +491,14 @@ async function pintaMapa() {
 
 V.murales = () => `<a class="atras" href="#/mas">← Volver</a><h1>Mis murales</h1>
   <p class="peq">Tus trabajos terminados. Aparecen en el dossier y sirven para priorizar contactos cercanos.</p>
-  ${E.murales.map((m) => `<div class="caja">${m.fotoId && fotos[m.fotoId] ? `<img class="foto" src="${fotos[m.fotoId]}" alt="">` : ''}<b>${esc(m.titulo)}</b><br><span class="peq">${esc(m.direccion || '')}${m.cliente ? ' · ' + esc(m.cliente) : ''}</span>
+  ${E.murales.map((m) => `<div class="caja">${m.fotoId && fotos[m.fotoId] ? `<img class="foto" src="${esc(fotos[m.fotoId])}" alt="">` : ''}<b>${esc(m.titulo)}</b><br><span class="peq">${esc(m.direccion || '')}${m.cliente ? ' · ' + esc(m.cliente) : ''}</span>
     ${m.testimonio ? `<p style="margin-top:6px">«${esc(m.testimonio)}»</p>` : `<p class="peq" style="margin-top:6px">Sin opinión del cliente. <a href="#/plantilla/testimonio">Pídesela</a>.</p>`}
     ${m.admin ? `<div class="nota verde" style="margin:6px 0">Pídele a ${esc(m.admin)} que te presente en otras fincas que administra.</div>` : ''}
     <a href="#" data-a="quita-mural" data-id="${esc(m.id)}" class="peq">Quitar</a></div>`).join('') || '<div class="vacio">Aún no has añadido ningún mural.</div>'}
   <a class="bt pri" href="#/mural">Añadir un mural</a>`;
 
 V.mural = () => `<a class="atras" href="#/murales">← Volver</a><h1>Nuevo mural</h1>
-  ${FORM.foto ? `<img class="foto" src="${FORM.foto}" alt="Foto del mural">` : ''}
+  ${FORM.foto ? `<img class="foto" src="${esc(FORM.foto)}" alt="Foto del mural">` : ''}
   <label class="fotozona" for="foto"><span style="font-size:26px">🖼️</span><span>${FORM.foto ? 'Cambiar la foto' : 'Elegir una foto'}</span></label>
   <input id="foto" type="file" accept="image/*" hidden>
   <label for="tit">Título</label><input id="tit" type="text" value="${esc(FORM.tit || '')}" placeholder="Entrada de garaje, c/ Rogent" autocomplete="off">
@@ -541,7 +570,7 @@ V.dossier = () => {
     <button class="bt pri" data-a="imprime">Imprimir o guardar en PDF</button><p class="peq">Puedes tocar cualquier texto de la hoja para cambiarlo antes de imprimir.</p></div>
     <div class="hoja-a4" contenteditable="true"><h1>${esc(a.nombre || '[tu nombre]')}</h1><div class="sub">${esc(t.titulo)} · ${esc(seg.sub)}</div>
       <p>${esc(seg.intro)}</p>
-      ${fs.length ? `<div class="fotos" contenteditable="false">${fs.map((m) => `<img src="${fotos[m.fotoId]}" alt="">`).join('')}</div>` : ''}
+      ${fs.length ? `<div class="fotos" contenteditable="false">${fs.map((m) => `<img src="${esc(fotos[m.fotoId])}" alt="">`).join('')}</div>` : ''}
       <h2>${esc(t.incluye)}</h2><ul>${a.oferta.incluye.split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h2>${esc(t.proceso)}</h2><ol>${t.pasos.map((x) => `<li>${esc(r(x))}</li>`).join('')}</ol>
       <h2>${esc(t.precio)}</h2><p>${esc(r(t.precioTxt))}</p>
@@ -565,16 +594,16 @@ V.ajustes = () => {
     <label for="o-incluye">Qué incluye (una línea por punto)</label><textarea id="o-incluye">${esc(o.incluye)}</textarea>
     <button class="bt pri" data-a="guarda-ajustes">Guardar ajustes</button>
     <h2>Copia de seguridad</h2>
-    <p class="peq">Todo lo que anotas está solo en este teléfono. ${E.copia ? `Última copia: ${fecha(E.copia.slice(0, 10))}.` : 'Aún no has hecho ninguna copia.'} Guarda el archivo en tu correo o en tu nube.</p>
+    <p class="peq">Todo lo que anotas está solo en este teléfono. ${E.copia ? `Última copia: ${fecha(iso(new Date(E.copia)))}.` : 'Aún no has hecho ninguna copia.'} Guarda el archivo en tu correo o en tu nube.</p>
     <button class="bt sec" data-a="exporta">Guardar una copia</button>
     <label class="bt sec" for="importa" style="margin-top:0">Recuperar una copia</label><input id="importa" type="file" accept="application/json,.json" hidden>
     <h2>No contactar (${E.noContactar.length})</h2>
-    <div class="caja">${E.noContactar.map((x) => `${esc(x.nombre)} <span class="peq">· ${fecha(x.f)}</span>`).join('<br>') || '<span class="peq">Nadie por ahora.</span>'}</div>
+    <div class="caja">${E.noContactar.map((x) => `${esc(x.nombre)} <span class="peq">· ${esc(fecha(x.f))}</span>`).join('<br>') || '<span class="peq">Nadie por ahora.</span>'}</div>
     <button class="bt peligro" data-a="borra-todo">Borrar todos mis datos de este teléfono</button>`;
 };
 
 // ---------- navegación ----------
-const RUTAS = { favoritos: 'favoritos', semana: 'favoritos', mapa: 'mapa', lista: 'mapa', lead: 'mapa', calle: 'calle' };
+const RUTAS = { favoritos: 'favoritos', semana: 'favoritos', mapa: 'mapa', lista: 'mapa', calle: 'calle' };
 function pinta() {
   const [, ruta = 'favoritos', a, b] = location.hash.split('/');
   const vista = V[ruta] || V.favoritos;
@@ -582,12 +611,16 @@ function pinta() {
   pinta.ruta = location.hash;
   if (MAPA) { MAPA.remove(); MAPA = null; }
   $('#vista').innerHTML = vista(a && decodeURIComponent(a), b && decodeURIComponent(b));
-  document.querySelectorAll('#nav a').forEach((x) => x.classList.toggle('on', x.dataset.tab === (RUTAS[ruta] || 'mas')));
+  // Un contacto (o una plantilla para él) sigue en la pestaña de la que vino.
+  if (RUTAS[ruta]) pinta.tab = RUTAS[ruta];
+  const tab = ruta === 'lead' || (ruta === 'plantilla' && b) ? pinta.tab || 'favoritos' : RUTAS[ruta] || 'mas';
+  document.querySelectorAll('#nav a').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
   // Los colores de botones y salpicaduras siguen a la obra de la pestaña en la que está.
-  document.documentElement.dataset.obra = { favoritos: 'top', mapa: 'mapa', calle: 'calle' }[RUTAS[ruta]] || 'mas';
+  document.documentElement.dataset.obra = { favoritos: 'top', mapa: 'mapa', calle: 'calle' }[tab] || 'mas';
   $('#nav a[data-tab="favoritos"]').classList.toggle('pendiente', todos().some((l) => !bloqueado(l) && requiereAccion(l)));
   document.documentElement.classList.toggle('sin-banda', !$('#vista .banda'));
   document.documentElement.style.setProperty('--alto-nav', $('#nav').offsetHeight + 'px');  // la barra de acciones se apoya justo encima
+  if (ruta === 'lead') preparaCalendario(lead(a && decodeURIComponent(a)));
   if (ruta === 'dossier') pintaQR();
   if (ruta === 'mapa' && MF.vista === 'mapa') pintaMapa();
 }
@@ -600,9 +633,11 @@ function pintaQR() {
   if (!el || !enlace) return;
   const dibuja = () => { try { const q = window.qrcode(0, 'M'); q.addData(enlace); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { el.textContent = ''; } };
   if (window.qrcode) return dibuja();
-  const s = document.createElement('script');
+  if (pintaQR.s) return;  // ya se está cargando
+  const s = pintaQR.s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
-  s.onload = dibuja;
+  s.onload = () => { pintaQR.s = null; pintaQR(); };
+  s.onerror = () => { pintaQR.s = null; s.remove(); const q = $('#qr'); if (q) q.innerHTML = '<span class="peq no-print">Sin conexión no se puede crear el código QR.</span>'; };
   document.head.appendChild(s);
 }
 
@@ -616,7 +651,7 @@ async function leeFoto(archivo) {
     return c.toDataURL('image/jpeg', 0.8);
   } finally { URL.revokeObjectURL(url); }
 }
-async function guardaFoto(dataUrl) { const id = 'f' + Date.now().toString(36); fotos[id] = dataUrl; await bd.guardar('fotos', id, dataUrl); return id; }
+async function guardaFoto(dataUrl) { const id = 'f' + Date.now().toString(36); await bd.guardar('fotos', id, dataUrl); fotos[id] = dataUrl; return id; }
 
 // ---------- acciones ----------
 const A = {
@@ -664,7 +699,14 @@ const A = {
     cambia(el.dataset.id, (o) => { if (o.etapa === 'esperando') o.proxima = masDias(3); });
     cierraHoja(); pinta(); aviso('Apuntado. Vuelve a intentarlo en 3 días');
   },
-  calendario() { aviso('Abriendo el calendario…'); },
+  calendario(el, ev) {
+    const l = lead(idActual());
+    if (!l || !l.proxima) return ev.preventDefault();
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {  // sin service worker (Safari sin instalar): archivo directo
+      ev.preventDefault(); location.href = URL.createObjectURL(new Blob([textoCalendario(l)], { type: 'text/calendar' })); return;
+    }
+    if (preparaCalendario.listo !== l.id + '|' + l.proxima + '|' + l.etapa) { ev.preventDefault(); preparaCalendario(l).then(() => { location.href = urlCalendario(l); }); }
+  },
   'pon-ig'() {
     const l = lead(idActual());
     hoja(`<h3>Instagram de ${esc(l.nombre)}</h3><p class="peq">Escribe su usuario o pega el enlace de su perfil.</p>
@@ -673,7 +715,7 @@ const A = {
   },
   'pon-ig-ok'(el) { const v = igLimpio($('#h-ig').value); cambia(el.dataset.id, (o) => (o.instagram = v)); cierraHoja(); pinta(); aviso(v ? 'Instagram guardado' : 'Instagram quitado'); },
   atras() { if (history.length > 1) history.back(); else ir('#/favoritos'); },
-  cerca() { if (MAPA) { aviso('Buscando tu ubicación…'); MAPA.locate({ setView: true, maxZoom: 16 }); } },
+  cerca() { if (MAPA) { aviso('Buscando tu ubicación…'); MAPA.locate({ setView: true, maxZoom: 16 }); } else aviso($('#mapa') ? 'El mapa aún está cargando' : 'El mapa no está disponible'); },
   ok() { const f = hoja._ok; cierraHoja(); if (f) f(); },
 
   toque(el) {
@@ -718,7 +760,7 @@ const A = {
   elimina() {
     const id = idActual(), l = lead(id);
     confirma('Eliminar', `Se borrará «${l.nombre}» y su historial.`, 'Eliminar', async () => {
-      if (l.fotoId) { delete fotos[l.fotoId]; await bd.borrar('fotos', l.fotoId); }
+      if (l.fotoId) { try { await bd.borrar('fotos', l.fotoId); } catch (e) { return aviso('No se pudo borrar. Cierra la app y vuelve a abrirla'); } delete fotos[l.fotoId]; }
       delete E.propios[id]; guardar(); ir('#/mapa');
     });
   },
@@ -755,14 +797,23 @@ const A = {
   ubicacion() {
     if (!navigator.geolocation) return aviso('Este teléfono no da la ubicación');
     leeForm(); aviso('Buscando tu ubicación…');
+    const dirAntes = FORM.dir;
     navigator.geolocation.getCurrentPosition(async (p) => {
-      FORM.lat = +p.coords.latitude.toFixed(6); FORM.lng = +p.coords.longitude.toFixed(6);
+      if (!location.hash.startsWith('#/calle')) return;
+      const lat = +p.coords.latitude.toFixed(6), lng = +p.coords.longitude.toFixed(6);
+      let dir = '', zona = '';
+      const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), 6000);
       try {
-        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${FORM.lat}&lon=${FORM.lng}&accept-language=es`);
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`, { signal: ctl.signal });
         const d = (await r.json()).address || {};
-        if (d.road) FORM.dir = [d.road, d.house_number].filter(Boolean).join(' ') + (d.postcode ? ', ' + d.postcode : '');
-        FORM.zona = d.city_district || d.suburb || d.town || d.city || '';
-      } catch (e) { /* sin red: se queda con las coordenadas */ }
+        if (d.road) dir = [d.road, d.house_number].filter(Boolean).join(' ') + (d.postcode ? ', ' + d.postcode : '');
+        zona = d.city_district || d.suburb || d.town || d.city || '';
+      } catch (e) { /* sin red o tarda demasiado: se queda con las coordenadas */ }
+      clearTimeout(reloj);
+      if (!location.hash.startsWith('#/calle')) return;
+      leeForm();  // lo que haya escrito mientras tanto no se pierde
+      FORM.lat = lat; FORM.lng = lng; if (zona) FORM.zona = zona;
+      if (dir && (FORM.dir || '') === (dirAntes || '')) FORM.dir = dir;
       pinta(); aviso(FORM.dir ? 'Ubicación añadida' : 'Ubicación guardada; escribe la dirección');
     }, () => aviso('No se pudo obtener la ubicación'), { enableHighAccuracy: true, timeout: 10000 });
   },
@@ -772,24 +823,28 @@ const A = {
     if (!dir && !nom) return ($('#err').textContent = 'Escribe al menos la dirección o un nombre.');
     const nombre = nom || (FORM.tipo === 'comunidad' ? 'Garaje · ' : '') + dir;
     if (E.noContactar.some((x) => x.clave === norm(nombre))) return ($('#err').textContent = 'Está en tu lista de No contactar.');
+    let fotoId = null;
+    if (FORM.foto) try { fotoId = await guardaFoto(FORM.foto); } catch (e) { return aviso('No se pudo guardar la foto. Vuelve a intentarlo'); }
     const id = 'p-' + Date.now().toString(36);
     const seg = ['restaurante', 'hotel'].includes(FORM.tipo) ? 'hosteleria' : FORM.tipo === 'tienda' ? 'comercio' : 'garajes';
     E.propios[id] = { ...BASE(), id, nombre, tipo: FORM.tipo, segmento: seg, zona: FORM.zona || '', direccion: dir, cp: cpDe(dir), telefono: (FORM.tel || '').trim(), lat: FORM.lat, lng: FORM.lng,
       superficie: FORM.superficie, tam: FORM.tam, pintadas: !!FORM.pintadas, noticia: !!FORM.noticia, referido: !!FORM.referido, viviendas: FORM.viv || '',
-      notas: FORM.obs || '', fotoId: FORM.foto ? await guardaFoto(FORM.foto) : null, creado: iso(), fav: true };
+      notas: FORM.obs || '', fotoId, creado: iso(), fav: true };
     guardar(); FORM = {}; ir('#/lead/' + id); aviso('Guardado en favoritos');
   },
   async 'guarda-mural'() {
     leeForm();
     if (!(FORM.tit || '').trim()) return ($('#err').textContent = 'Ponle un título.');
+    let fotoId = null;
+    if (FORM.foto) try { fotoId = await guardaFoto(FORM.foto); } catch (e) { return aviso('No se pudo guardar la foto. Vuelve a intentarlo'); }
     E.murales.push({ id: 'm' + Date.now().toString(36), titulo: FORM.tit.trim(), direccion: (FORM.dir || '').trim(), cp: cpDe(FORM.dir), cliente: (FORM.cli || '').trim(),
-      admin: (FORM.adm || '').trim(), testimonio: (FORM.tes || '').trim(), fotoId: FORM.foto ? await guardaFoto(FORM.foto) : null, f: iso() });
+      admin: (FORM.adm || '').trim(), testimonio: (FORM.tes || '').trim(), fotoId, f: iso() });
     guardar(); FORM = {}; ir('#/murales'); aviso('Mural añadido');
   },
   'quita-mural'(el) {
     const m = E.murales.find((x) => x.id === el.dataset.id);
     confirma('Quitar mural', `Se quitará «${m.titulo}» de tu lista.`, 'Quitar', async () => {
-      if (m.fotoId) { delete fotos[m.fotoId]; await bd.borrar('fotos', m.fotoId); }
+      if (m.fotoId) { try { await bd.borrar('fotos', m.fotoId); } catch (e) { return aviso('No se pudo quitar. Cierra la app y vuelve a abrirla'); } delete fotos[m.fotoId]; }
       E.murales = E.murales.filter((x) => x !== m); guardar(); pinta();
     });
   },
@@ -800,7 +855,18 @@ const A = {
   'abre-correo'(el) { A.registra('Email'); location.href = `mailto:${el.dataset.to}?subject=${encodeURIComponent(location.hash.includes('/consulta/') ? 'Consulta' : 'Información sobre el mural')}&body=${encodeURIComponent($('#txt').value)}`; },
   'abre-wa'(el) { A.registra('WhatsApp'); window.open(`https://wa.me/${el.dataset.to}?text=${encodeURIComponent($('#txt').value)}`, '_blank', 'noopener'); },
   'imprime-carta'() { V.carta.txt = $('#txt').value; ir('#/carta'); },
-  imprime() { window.print(); },
+  imprime() {
+    // Desde el icono de la pantalla de inicio, iOS no abre la impresión y window.print() no hace nada.
+    let abierta = false;
+    const marca = () => { abierta = true; };
+    window.addEventListener('beforeprint', marca, { once: true });
+    window.print();
+    setTimeout(() => {
+      window.removeEventListener('beforeprint', marca);
+      if (!abierta) hoja(`<h3>No se puede imprimir desde aquí</h3><p>El iPhone no deja imprimir desde una app abierta con el icono de la pantalla de inicio.</p>
+        <p>De momento, haz una captura de pantalla de la hoja para enviarla.</p><button class="bt sec" data-a="cerrar">Entendido</button>`);
+    }, 700);
+  },
 
   'guarda-ajustes'() {
     const v = (i) => $('#' + i).value.trim(), a = E.ajustes;
@@ -809,18 +875,20 @@ const A = {
     guardar(); pinta(); aviso('Ajustes guardados');
   },
   async exporta() {
-    E.copia = new Date().toISOString(); E.copiaLuego = null;
-    const archivo = new File([JSON.stringify({ app: 'murales-clientes', estado: E, fotos })], `murales-copia-${iso()}.json`, { type: 'application/json' });
+    const ahora = new Date().toISOString();
+    const archivo = new File([JSON.stringify({ app: 'murales-clientes', estado: { ...E, copia: ahora, copiaLuego: null }, fotos })], `murales-copia-${iso()}.json`, { type: 'application/json' });
     let compartido = false;
     if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
-      try { await navigator.share({ files: [archivo], title: 'Copia de seguridad de Murales' }); compartido = true; } catch (e) { if (e && e.name === 'AbortError') { E.copia = null; return pinta(); } }
+      try { await navigator.share({ files: [archivo] }); compartido = true; } catch (e) { if (e && e.name === 'AbortError') return; }  // cancelado: todo queda como estaba
     }
-    if (!compartido) { const a = document.createElement('a'); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click(); }
-    await guardar(); pinta(); aviso(compartido ? 'Copia guardada' : 'Copia guardada en Descargas');
+    if (compartido) { E.copia = ahora; E.copiaLuego = null; if (await guardar()) aviso('Copia guardada'); pinta(); return; }
+    // Sin hoja de compartir no se sabe si el archivo se guardó: no se da la copia por hecha.
+    const a = document.createElement('a'); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    aviso('Comprueba que la copia está en Archivos > Descargas');
   },
   'borra-todo'() {
     confirma('Borrar todo', 'Se borrarán tus notas, fotos y contactos de este teléfono. La lista de No contactar también. No se puede deshacer.', 'Borrar todo', async () => {
-      await bd.vaciar('kv'); await bd.vaciar('fotos'); E = NUEVO_ESTADO(); for (const k in fotos) delete fotos[k]; ir('#/favoritos'); aviso('Datos borrados');
+      await bd.vaciar('kv'); await bd.vaciar('fotos'); E = NUEVO_ESTADO(); try { localStorage.removeItem('pendiente'); } catch (e) { /* sin almacenamiento */ } for (const k in fotos) delete fotos[k]; ir('#/favoritos'); aviso('Datos borrados');
     });
   },
 };
@@ -832,21 +900,34 @@ document.addEventListener('click', (ev) => {
   if (!el) return;
   if (el.tagName === 'A' && el.getAttribute('href') === '#') ev.preventDefault();
   const f = A[el.dataset.a];
-  if (f) f(el);
+  if (f) f(el, ev);
 });
 document.addEventListener('change', async (ev) => {
   const t = ev.target;
-  if (t.id === 'prox' && location.hash.startsWith('#/lead/')) { cambia(idActual(), (o) => (o.proxima = t.value || null)); aviso(t.value ? 'Fecha guardada' : 'Sin fecha'); return; }
+  if (t.id === 'prox' && location.hash.startsWith('#/lead/')) {
+    cambia(idActual(), (o) => (o.proxima = t.value || null)); aviso(t.value ? 'Fecha guardada' : 'Sin fecha');
+    const c = $('[data-a="calendario"]'), l = lead(idActual());
+    if (c && l) { c.href = urlCalendario(l); c.hidden = !l.proxima; preparaCalendario(l); }  // el botón sigue a la fecha nueva sin repintar la página
+    return;
+  }
   if (t.id === 'foto' && t.files[0]) { leeForm(); try { FORM.foto = await leeFoto(t.files[0]); } catch (e) { aviso('No se pudo leer la foto'); } pinta(); }
   if (t.id === 'importa' && t.files[0]) {
     try {
       const d = JSON.parse(await t.files[0].text());
       if (d.app !== 'murales-clientes' || !d.estado) throw new Error('formato');
       confirma('Recuperar copia', 'Se sustituirá todo lo que hay ahora en este teléfono por el contenido de la copia.', 'Recuperar', async () => {
-        E = { ...NUEVO_ESTADO(), ...d.estado }; await guardar(); await bd.vaciar('fotos');
+        E = mezcla(d.estado);
+        if (!(await guardar())) return aviso('No se pudo recuperar la copia. Cierra la app y vuelve a abrirla');
+        // Primero se escriben las fotos nuevas; después se quitan las que no están en la copia.
+        const nuevas = d.fotos || {};
+        let bien = true;
+        try {
+          for (const [k, v] of Object.entries(nuevas)) await bd.guardar('fotos', k, v);
+          for (const k of await bd.claves('fotos')) if (!(k in nuevas)) await bd.borrar('fotos', k);
+        } catch (e) { bien = false; }
         for (const k in fotos) delete fotos[k];
-        for (const [k, v] of Object.entries(d.fotos || {})) { fotos[k] = v; await bd.guardar('fotos', k, v); }
-        ir('#/favoritos'); aviso('Copia recuperada');
+        Object.assign(fotos, nuevas);
+        ir('#/favoritos'); aviso(bien ? 'Copia recuperada' : 'No se pudieron guardar todas las fotos. Vuelve a recuperar la copia');
       });
     } catch (e) { aviso('Ese archivo no es una copia válida'); }
     t.value = '';
@@ -861,7 +942,14 @@ document.addEventListener('input', (ev) => {
   const tmp = document.createElement('div'); tmp.innerHTML = listaHTML();
   $('#res').innerHTML = $('#res', tmp).innerHTML;
 });
-window.addEventListener('hashchange', () => { cierraHoja(); pinta(); window.scrollTo(0, 0); });
+// Al volver atrás (entrada del historial ya vista) se recupera la posición; al ir a una pantalla nueva, arriba.
+const POS = {};
+window.addEventListener('hashchange', () => {
+  POS[pinta.ruta] = window.scrollY;
+  const vuelta = !!(history.state && history.state.vista);
+  if (!vuelta) history.replaceState({ vista: 1 }, '');
+  cierraHoja(); pinta(); window.scrollTo(0, vuelta ? POS[location.hash] || 0 : 0);
+});
 
 // ---------- arranque ----------
 function limpiaAntiguos() {
@@ -875,11 +963,12 @@ function limpiaAntiguos() {
 async function carga(url) { try { const r = await fetch(url, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 
 (async function inicio() {
+  let leido = false;
   try {
-    const g = await bd.leer('kv', 'estado');
-    if (g) { const n = NUEVO_ESTADO(); E = { ...n, ...g, ajustes: { ...n.ajustes, ...g.ajustes, oferta: { ...n.ajustes.oferta, ...(g.ajustes || {}).oferta } } }; }
+    const g = await bd.leer('kv', 'estado'); leido = true;
+    if (g) E = mezcla(g);
     for (const k of await bd.claves('fotos')) fotos[k] = await bd.leer('fotos', k);
-  } catch (e) { aviso('No se pudo abrir el almacenamiento del teléfono'); }
+  } catch (e) { SIN_LEER = !leido; aviso('No se pudo abrir el almacenamiento del teléfono. Cierra la app y vuelve a abrirla'); }
   const [semilla, senales] = await Promise.all([carga('data/semilla.json'), carga('data/senales.json')]);
   CATALOGO = [...((semilla && semilla.leads) || []), ...((senales && senales.leads) || [])];
   CATALOGO.forEach((c, i) => (c.orden = i));
@@ -887,7 +976,9 @@ async function carga(url) { try { const r = await fetch(url, { cache: 'no-cache'
   SEMILLA_FECHA = (semilla && semilla.actualizado) || '';
   limpiaAntiguos();
   if (!location.hash) location.hash = '#/favoritos';
+  if (!history.state) history.replaceState({ vista: 1 }, '');
   pinta();
+  preguntaPendiente();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();
