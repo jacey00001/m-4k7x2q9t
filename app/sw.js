@@ -1,5 +1,5 @@
 /* Guarda la app para que funcione sin conexión. Los datos (data/*.json) se piden primero a la red. */
-const CACHE = 'murales-v14';
+const CACHE = 'murales-v15';
 const BASE = ['./', 'index.html', 'styles.css', 'gotas.css', 'fonts/PermanentMarker-Regular.ttf', 'app.js', 'plantillas.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'img/banda-top.jpg', 'img/banda-mapa.jpg', 'img/banda-calle.jpg', 'img/banda-mas.jpg'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())));

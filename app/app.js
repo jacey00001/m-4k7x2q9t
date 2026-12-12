@@ -25,7 +25,7 @@ const RECOM = { admin: 'Visita la oficina con el dossier', gremio: 'Carta o visi
   promotor: 'Carta con tu dossier', restaurante: 'Pasa fuera del horario de servicio', hotel: 'Deja el dossier en recepción',
   eix: 'Propón un lote de persianas', intermediario: 'Apúntate con su formulario', estudio: 'Carta o visita al estudio',
   comunidad: 'Habla con el administrador', garaje: 'Pasa a verla y busca al administrador', tienda: 'Pasa en horario de tienda', particular: 'Solo si te contacta', otro: 'Visita en horario' };
-const TOQUES = { visita: ['🚶', 'Visita en horario'], dossier: ['📄', 'Dejar el dossier'], carta: ['✉️', 'Carta postal'],
+const TOQUES = { llamada: ['📞', 'Llamada'], mensaje: ['✉️', 'Email o WhatsApp'], visita: ['🚶', 'Visita en horario'], dossier: ['📄', 'Dejar el dossier'], carta: ['✉️', 'Carta postal'],
   instagram: ['💬', 'Instagram: seguir y comentar'], formulario: ['📝', 'Su formulario para artistas'], dm: ['📨', 'Mensaje directo de Instagram'] };
 const SUPERFICIES = { entrada: 'Entrada + rampa', puerta: 'Solo la puerta', persiana: 'Persiana', interior: 'Muro interior', exterior: 'Muro exterior' };
 const TAMS = { '<6': 'Menos de 6 m²', '6-12': '6 a 12 m²', '12+': '12 m² o más' };
@@ -200,12 +200,15 @@ V.favoritos = () => {
   const cuenta = (et) => e.ls.filter((l) => l.etapa === et).length;
   const falta = [!E.ajustes.nombre && 'tus datos', !E.murales.length && 'tus murales'].filter(Boolean);
   const diasCopia = E.copia ? Math.floor((Date.now() - new Date(E.copia)) / 864e5) : null;
-  const hayDatos = Object.keys(E.leads).length + Object.keys(E.propios).length + E.murales.length > 0;
+  const cosas = Object.keys(E.leads).length + Object.keys(E.propios).length + E.murales.length;
+  const tocaCopia = (diasCopia === null ? cosas >= 3 : cosas > 0 && diasCopia >= 7) && !(E.copiaLuego && E.copiaLuego > iso());
   const pestana = (k, t, n, punto) => `<button class="seg${FV === k ? ' on' : ''}" data-a="chip" data-g="fv" data-v="${k}">${t}<span>${n}</span>${punto ? '<i class="punto"></i>' : ''}</button>`;
   let cuerpo = '';
   if (FV === 'contactar') {
     const sug = e.ls.filter((l) => !l.fav && l.etapa === 'nuevo' && !l.descartado && l.tipo !== 'particular' && enSug(l)).sort(porPuntos);
-    cuerpo = `${e.contactar.length ? `<div class="lista10">${e.contactar.map(filaLead).join('')}</div>`
+    const rutables = e.contactar.filter((l) => l.lat || l.direccion);
+    cuerpo = `${e.contactar.length ? `<div class="lista10">${e.contactar.map(filaLead).join('')}</div>
+        ${rutables.length >= 2 ? `<button class="bt sec" data-a="ruta" style="margin-top:10px">🧭 Ruta de visitas</button>` : ''}`
         : `<div class="vacio">No tienes favoritos por contactar.<br>Toca ☆ en una sugerencia o en un punto del mapa.</div>`}
       <h2>Sugerencias</h2>
       <p class="peq">Los contactos con más puntos. Toca ☆ para guardarlos en tus favoritos.</p>
@@ -223,11 +226,13 @@ V.favoritos = () => {
   }
   return `${banda('Mis favoritos', '', 'top')}
     <div class="segs">${pestana('contactar', 'Por contactar', e.contactar.length)}${pestana('seguimiento', 'Seguimiento', e.curso.length, toca > 0)}${pestana('cerrados', 'Cerrados', e.cerrados.length)}</div>
+    ${tocaCopia ? `<div class="nota copia"><b>Guarda una copia de tus datos.</b> Tus favoritos y notas solo están en este teléfono${diasCopia === null ? '.' : `; la última copia es de hace ${diasCopia} días.`}
+      <div class="fila" style="margin-top:10px"><button class="bt pri" data-a="exporta">Guardar copia</button><button class="bt sec" data-a="copia-luego">Ahora no</button></div></div>` : ''}
     <p class="peq embudo">${e.contactar.length} por contactar → ${cuenta('esperando')} esperando → ${cuenta('solicitud')} contestaron → ${cuenta('propuesta')} con propuesta → ${cuenta('ganado')} ganados</p>
     ${cuerpo}
     ${DATOS_FECHA ? `<p class="peq" style="margin-top:14px">Oportunidades actualizadas el ${fecha(DATOS_FECHA)}.</p>` : ''}
     ${falta.length ? `<p class="peq">Para empezar, añade ${falta.join(' y ')} en <a href="#/mas">Más</a>.</p>` : ''}
-    ${hayDatos && (diasCopia === null || diasCopia > 30) ? `<p class="peq">Tus notas solo están en este teléfono. <a href="#/ajustes">Haz una copia de seguridad</a>.</p>` : ''}`;
+`;
 };
 V.semana = V.favoritos;
 
@@ -238,15 +243,11 @@ V.lead = (id) => {
   const abierto = !!l.solicitud;
   const particular = l.tipo === 'particular';
   const m = muralCerca(l);
-  const toques = ['visita', 'dossier', 'carta', 'instagram'];
-  if (l.tipo === 'intermediario') toques.unshift('formulario');
-  if (l.instagram && l.tipo !== 'comunidad') toques.push('dm');
   const puedeEscribir = (l.emails && l.emails.length) || esMovil(l.telefono);
-  const llamar = l.telefono ? `<a class="bt" href="tel:${esc(telLimpio(l.telefono))}" data-a="llamada"><span class="ic">📞</span>Llamar al ${esc(l.telefono)}</a>` : '';
-
-  const fechaProx = (texto) => `<label for="prox">${texto}</label><input id="prox" type="date" value="${esc(l.proxima || '')}">`;
-  const botones = (plantilla) => (puedeEscribir ? `<a class="bt" href="#/plantilla/${plantilla}/${esc(l.id)}"><span class="ic">✉️</span>Escribir por email o WhatsApp</a>` : '') + llamar +
-    toques.map((t) => `<button class="bt" data-a="toque" data-t="${t}"><span class="ic">${TOQUES[t][0]}</span>${TOQUES[t][1]}</button>`).join('');
+  const contactable = !bloq && !(particular && !abierto);
+  const plantilla = l.etapa === 'propuesta' ? 'propuesta' : abierto ? 'respuesta' : l.etapa === 'esperando' ? 'recordatorio' : 'consulta';
+  const fechaProx = (texto) => `<label for="prox">${texto}</label><input id="prox" type="date" value="${esc(l.proxima || '')}">
+    ${l.proxima ? `<a class="bt sec" data-a="calendario" href="${esc(enlaceCalendario(l))}" download="seguimiento.ics" style="margin-top:8px">Añadir al calendario</a>` : ''}`;
 
   let bloque = '';
   if (bloq) bloque = `<div class="nota rojo">No contactar. Esta organización pidió que no la contactes o la marcaste así. No se puede deshacer.</div>`;
@@ -254,9 +255,7 @@ V.lead = (id) => {
     bloque = `<div class="nota ${l.etapa === 'ganado' ? 'verde' : 'gris'}">${l.etapa === 'ganado' ? 'Encargo ganado.' : 'Dado por perdido.'}</div>
       <button class="bt sec" data-a="etapa" data-e="esperando">Volver a seguimiento</button>`;
   } else if (abierto) {
-    bloque += `<h2>Te han contestado</h2><p class="peq">El ${fecha(l.solicitud.f)} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>
-      <a class="bt" href="#/plantilla/${l.etapa === 'propuesta' ? 'propuesta' : 'respuesta'}/${esc(l.id)}"><span class="ic">✉️</span>${l.etapa === 'propuesta' ? 'Recordar la propuesta' : 'Escribir por email o WhatsApp'}</a>${llamar}
-      ${fechaProx('Próximo paso')}`;
+    bloque += `<h2>Te han contestado</h2><p class="peq">El ${fecha(l.solicitud.f)} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>${fechaProx('Próximo paso')}`;
     if (l.etapa === 'solicitud') bloque += `<button class="bt pri" data-a="etapa" data-e="propuesta" style="margin-top:12px">He enviado la propuesta</button>`;
     bloque += `<div class="fila" style="margin-top:8px"><button class="bt sec" data-a="etapa" data-e="ganado">Ganado</button><button class="bt sec" data-a="etapa" data-e="perdido">Perdido</button></div>`;
   } else {
@@ -264,17 +263,24 @@ V.lead = (id) => {
     else if (l.tipo === 'garaje') bloque += `<div class="nota">Entrada de garaje: pasa a verla, hazle una foto y busca la placa del administrador en el portal. Si es de una comunidad, el camino es el administrador.</div>`;
     else if (l.tipo === 'comunidad') bloque += `<div class="nota">Comunidad de propietarios: habla con el administrador o deja una carta en sobre cerrado dirigida a la comunidad. Nunca uses el teléfono o el correo personal del presidente.</div>`;
     if (!particular && l.etapa === 'nuevo') {
-      bloque += `<h2>Contactar</h2><p class="peq">Recomendado: ${esc(RECOM[l.tipo])}. Si escribes o llamas, pide información: quién lleva estos temas y si puedes enviarles tu trabajo. Al apuntarlo pasará a Seguimiento.</p>` + botones('consulta') +
-        (l.tipo === 'intermediario' && l.web ? `<a class="peq" href="${esc(l.web)}" target="_blank" rel="noopener">Abrir su web para buscar el formulario</a>` : '');
+      bloque += `<h2>Contactar</h2><p class="peq">Recomendado: ${esc(RECOM[l.tipo])}. Cuando lo hayas hecho, apúntalo y pasará a Seguimiento.</p>
+        <button class="bt pri" data-a="apunta">Apuntar contacto</button>`;
     } else if (l.etapa === 'esperando') {
       const ult = l.log.find((x) => x.f);
       bloque += `<h2>Seguimiento</h2><p class="peq">Esperando respuesta${ult ? ` desde el ${fecha(ult.f)}` : ''}. Seguimientos hechos: ${l.seguimientos || 0}.</p>
         ${hoy >= (l.proxima || '9999') ? `<div class="nota">Toca hacer seguimiento.</div>` : ''}${fechaProx('Próximo seguimiento')}
-        <p class="peq" style="margin-top:12px">Cuando vuelvas a contactar, apúntalo aquí y la fecha se moverá dos semanas.</p>` + botones('recordatorio');
+        <button class="bt pri" data-a="apunta" style="margin-top:12px">Apuntar seguimiento</button>`;
     }
-    bloque += `<button class="bt pri" data-a="solicitud" style="margin-top:8px">${particular && l.etapa === 'nuevo' ? 'Me ha escrito' : 'Me han contestado'}</button>`;
-    if (l.etapa === 'esperando') bloque += `<button class="bt sec" data-a="etapa" data-e="perdido">Dar por perdido</button>`;
+    bloque += `<button class="bt sec" data-a="solicitud">${particular && l.etapa === 'nuevo' ? 'Me ha escrito' : 'Me han contestado'}</button>`;
+    if (l.etapa === 'esperando') bloque += `<button class="bt peligro" data-a="etapa" data-e="perdido">Dar por perdido</button>`;
   }
+
+  // Barra fija para el pulgar: llamar, escribir y cómo llegar, siempre a mano.
+  const hueco = (ic, txt) => `<span class="ab off"><span class="ic">${ic}</span>${txt}</span>`;
+  const barra = `<div class="barra-accion no-print">
+    ${contactable && l.telefono ? `<a class="ab" href="tel:${esc(telLimpio(l.telefono))}" data-a="espera" data-id="${esc(l.id)}" data-canal="Llamada"><span class="ic">📞</span>Llamar</a>` : hueco('📞', 'Llamar')}
+    ${contactable && puedeEscribir ? `<a class="ab" href="#/plantilla/${plantilla}/${esc(l.id)}"><span class="ic">✉️</span>Escribir</a>` : hueco('✉️', 'Escribir')}
+    <a class="ab" href="${esc(mapa(l))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Cómo llegar</a></div>`;
 
   return `<a class="atras" href="#" data-a="atras">← Volver</a>
     <div class="cab"><h1>${esc(l.nombre)}</h1>${bloq ? '' : estrella(l)}</div>
@@ -287,32 +293,83 @@ V.lead = (id) => {
       ${!bloq && l.telefono ? `<dt>Teléfono</dt><dd>${esc(l.telefono)}</dd>` : ''}
       ${!bloq && l.emails && l.emails.length ? `<dt>Correo</dt><dd>${l.emails.map(esc).join('<br>')}</dd>` : ''}
       ${l.web ? `<dt>Web</dt><dd><a href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.web.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
-      ${l.instagram ? `<dt>Instagram</dt><dd><a href="${igUrl(l)}" target="_blank" rel="noopener">@${esc(igLimpio(l.instagram))}</a></dd>` : ''}
       ${l.superficie ? `<dt>Superficie</dt><dd>${esc(SUPERFICIES[l.superficie])}${l.tam ? ' · ' + esc(TAMS[l.tam]) : ''}${l.pintadas ? ' · con pintadas' : ''}</dd>` : ''}
     </dl></div>
-    <div class="fila"><a class="bt sec" href="${esc(mapa(l))}" target="_blank" rel="noopener">Cómo llegar</a>
-    ${l.lat ? `<a class="bt sec" href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>` : ''}</div>
-    <div class="fila">${l.instagram ? `<a class="bt sec" href="${igUrl(l)}" target="_blank" rel="noopener">Instagram</a>`
-      : `<a class="bt sec" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona instagram')}" target="_blank" rel="noopener">Buscar Instagram</a>`}
-    <a class="bt sec" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar web</a></div>
-    ${bloq ? '' : `<p class="peq"><a href="#" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>`}
-    ${!bloq && l.responsable && !l.personas.length ? `<p class="peq">Su web publica quién es la persona responsable. Mírala en la fuente y añádela en Personas cuando hables con ella.</p>` : ''}
-    <details><summary>${s.pts} puntos · por qué</summary><ul class="log">${s.razones.map(([p, t]) => `<li>${p > 0 ? '+' : ''}${p} · ${esc(t)}</li>`).join('') || '<li>Sin señales todavía.</li>'}</ul></details>
+    <div class="chips atajos">
+      ${l.lat ? `<a class="chip" href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>` : ''}
+      ${l.instagram ? `<a class="chip" href="${igUrl(l)}" target="_blank" rel="noopener" data-a="espera" data-id="${esc(l.id)}" data-canal="Instagram">Instagram</a>`
+        : `<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona instagram')}" target="_blank" rel="noopener">Buscar Instagram</a>`}
+      <a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar web</a>
+    </div>
     ${bloque}
-    ${l.origenTxt ? `<p class="peq">Fuente: ${esc(l.origenTxt)}${l.visto ? ` En tu lista desde el ${fecha(l.visto)}.` : ''}${(l.fuente || []).map((u) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver</a>`).join('')}</p>`
-      : !l.propio && !bloq ? `<p class="peq">Datos publicados por la propia organización, leídos el ${fecha(SEMILLA_FECHA)}. Compruébalos en su web antes de usarlos.
-      ${(l.fuente || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Fuente ${i + 1}</a>`).join('')}</p>` : ''}
-    ${l.nota ? (l.origen ? `<p class="peq">${esc(l.nota)}</p>` : `<details><summary>Nota de la investigación (en inglés)</summary><p class="peq">${esc(l.nota)}</p></details>`) : ''}
-    <details${l.personas.length ? ' open' : ''}><summary>Personas (${l.personas.length})</summary>
-    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${fecha(p.f)}</span> <a href="#" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
-    ${bloq ? '' : `<button class="bt sec" data-a="persona">Añadir una persona</button>`}</details>
     <h2>Notas</h2>
     <textarea id="notas" placeholder="Horario, con quién hablaste, ideas para el mural">${esc(l.notas)}</textarea>
+    <details${l.personas.length ? ' open' : ''}><summary>Personas (${l.personas.length})</summary>
+    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${fecha(p.f)}</span> <a href="#" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
+    ${!bloq && l.responsable && !l.personas.length ? `<p class="peq">Su web publica quién es la persona responsable. Mírala en la fuente y añádela aquí cuando hables con ella.</p>` : ''}
+    ${bloq ? '' : `<button class="bt sec" data-a="persona">Añadir una persona</button>`}</details>
     <details><summary>Historial (${l.log.length})</summary><div class="caja">${l.log.length ? `<ul class="log">${l.log.map((x) => `<li>${fecha(x.f)} · ${esc(x.t)}${x.n ? '<br><span class="peq">' + esc(x.n) + '</span>' : ''}</li>`).join('')}</ul>` : '<span class="peq">Todavía no has hecho nada con este contacto.</span>'}</div></details>
-    ${bloq ? '' : `${l.etapa === 'nuevo' ? `<button class="bt sec" data-a="descarta">${l.descartado ? 'Volver a mostrar en la lista semanal' : 'No me interesa (quitar de la lista semanal)'}</button>` : ''}
-    <button class="bt peligro" data-a="nocontactar">Me han pedido que no les contacte</button>`}
-    ${l.propio ? `<button class="bt peligro" data-a="elimina">Eliminar este contacto</button>` : ''}`;
+    <details><summary>Más sobre este contacto</summary>
+      <p class="peq">${s.pts} puntos: ${s.razones.map(([p, t]) => esc(t.toLowerCase())).join(', ') || 'sin señales todavía'}.</p>
+      ${l.origenTxt ? `<p class="peq">Fuente: ${esc(l.origenTxt)}${l.visto ? ` En tu lista desde el ${fecha(l.visto)}.` : ''}${(l.fuente || []).map((u) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver</a>`).join('')}</p>`
+        : !l.propio && !bloq ? `<p class="peq">Datos publicados por la propia organización, leídos el ${fecha(SEMILLA_FECHA)}. Compruébalos en su web antes de usarlos.
+        ${(l.fuente || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Fuente ${i + 1}</a>`).join('')}</p>` : ''}
+      ${l.nota ? `<p class="peq">${esc(l.nota)}</p>` : ''}
+      ${bloq ? '' : `<p class="peq"><a href="#" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>
+      ${l.etapa === 'nuevo' ? `<button class="bt sec" data-a="descarta">${l.descartado ? 'Volver a mostrar en sugerencias' : 'No me interesa (quitar de sugerencias)'}</button>` : ''}
+      <button class="bt peligro" data-a="nocontactar">Me han pedido que no les contacte</button>`}
+      ${l.propio ? `<button class="bt peligro" data-a="elimina">Eliminar este contacto</button>` : ''}
+    </details>
+    <div class="hueco-barra"></div>${barra}`;
 };
+
+// ================= 3. seguimiento en el calendario del teléfono (.ics) =================
+function enlaceCalendario(l) {
+  const dia = (l.proxima || iso()).replace(/-/g, ''), fin = masDias(1, new Date(l.proxima || iso())).replace(/-/g, '');
+  const limpia = (t) => String(t || '').replace(/[\;,]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
+  const titulo = (l.etapa === 'propuesta' ? 'Propuesta: ' : l.etapa === 'solicitud' ? 'Responder a ' : 'Seguimiento: ') + l.nombre;
+  const detalle = [l.telefono && 'Tel. ' + l.telefono, l.emails && l.emails[0], location.origin + location.pathname + '#/lead/' + l.id].filter(Boolean).join('\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Murales clientes//ES', 'BEGIN:VEVENT', `UID:${l.id}-${dia}@murales`, `DTSTAMP:${dia}T080000Z`,
+    `DTSTART;VALUE=DATE:${dia}`, `DTEND;VALUE=DATE:${fin}`, `SUMMARY:${limpia(titulo)}`, `DESCRIPTION:${limpia(detalle)}`, l.direccion ? `LOCATION:${limpia(l.direccion.split(';')[0])}` : '',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${limpia(titulo)}`, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+}
+
+// ================= 4. ruta de visitas en Google Maps =================
+// Ordena las paradas yendo siempre a la más cercana, y deja la última como destino.
+function urlRuta(paradas) {
+  const con = paradas.filter((l) => l.lat), sin = paradas.filter((l) => !l.lat), orden = [];
+  let actual = con.shift();
+  while (actual) {
+    orden.push(actual);
+    con.sort((a, b) => metros(actual, a) - metros(actual, b));
+    actual = con.shift();
+  }
+  const punto = (l) => (l.lat ? `${l.lat},${l.lng}` : `${l.nombre}, ${(l.direccion || '').split(';')[0]}, Barcelona`);
+  const todas = [...orden, ...sin].map(punto);
+  const destino = todas.pop();
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}${todas.length ? '&waypoints=' + encodeURIComponent(todas.join('|')) : ''}`;
+}
+
+// ================= 2. «¿Has contactado?» al volver a la app =================
+function espera(id, canal) { try { localStorage.setItem('pendiente', JSON.stringify({ id, canal, t: Date.now() })); } catch (e) { /* sin almacenamiento */ } }
+function preguntaPendiente() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem('pendiente') || 'null'); } catch (e) { p = null; }
+  if (!p || document.hidden || Date.now() - p.t < 2500 || !$('#hoja').hidden) return;
+  localStorage.removeItem('pendiente');
+  const l = lead(p.id);
+  if (!l || bloqueado(l) || Date.now() - p.t > 6 * 3600e3) return;
+  const pregunta = p.canal === 'Llamada' ? `¿Has hablado con ${l.nombre}?` : p.canal === 'Instagram' ? `¿Has escrito o comentado a ${l.nombre}?` : `¿Has enviado el mensaje a ${l.nombre}?`;
+  hoja(`<h3>${esc(pregunta)}</h3><p class="peq">Si lo apuntas, pasará a Seguimiento con fecha para volver a contactar.</p>
+    <textarea id="h-nota" placeholder="Qué te han dicho (opcional)"></textarea>
+    <button class="bt pri" data-a="pend-ok" data-id="${esc(l.id)}" data-canal="${esc(p.canal)}" style="margin-top:12px">Sí, apúntalo</button>
+    ${p.canal === 'Llamada' ? `<button class="bt sec" data-a="pend-nada" data-id="${esc(l.id)}">No contestaron</button>` : ''}
+    <button class="bt sec" data-a="cerrar">No</button>`);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(preguntaPendiente, 500); });
+window.addEventListener('focus', () => setTimeout(preguntaPendiente, 500));
+window.addEventListener('pageshow', () => setTimeout(preguntaPendiente, 800));
 
 let FORM = {};
 const chips = (grupo, opciones, valor) => `<div class="chips">${Object.entries(opciones).map(([k, t]) => `<button type="button" class="chip${valor === k ? ' on' : ''}" data-a="chip" data-g="${grupo}" data-v="${esc(k)}">${esc(t)}</button>`).join('')}</div>`;
@@ -529,6 +586,8 @@ function pinta() {
   // Los colores de botones y salpicaduras siguen a la obra de la pestaña en la que está.
   document.documentElement.dataset.obra = { favoritos: 'top', mapa: 'mapa', calle: 'calle' }[RUTAS[ruta]] || 'mas';
   $('#nav a[data-tab="favoritos"]').classList.toggle('pendiente', todos().some((l) => !bloqueado(l) && requiereAccion(l)));
+  document.documentElement.classList.toggle('sin-banda', !$('#vista .banda'));
+  document.documentElement.style.setProperty('--alto-nav', $('#nav').offsetHeight + 'px');  // la barra de acciones se apoya justo encima
   if (ruta === 'dossier') pintaQR();
   if (ruta === 'mapa' && MF.vista === 'mapa') pintaMapa();
 }
@@ -571,6 +630,41 @@ const A = {
     else pinta();
   },
   'mas-sug'() { SUG.n += 15; pinta(); },
+  espera(el) { espera(el.dataset.id, el.dataset.canal); },
+  ruta() {
+    const ls = embudo().contactar.filter((l) => l.lat || l.direccion);
+    hoja(`<h3>Ruta de visitas</h3><p class="peq">Elige a quién quieres visitar hoy (hasta 9). Se abrirá Google Maps con todas las paradas.</p>
+      ${ls.map((l, i) => `<label class="marca"><input type="checkbox" data-id="${esc(l.id)}"${i < 6 ? ' checked' : ''}><span><b>${esc(l.nombre)}</b><small>${esc(l.zona || (l.direccion || '').split(';')[0])}</small></span></label>`).join('')}
+      <div id="h-err" class="err"></div>
+      <button class="bt pri" data-a="ruta-ok" style="margin-top:12px">Abrir en Google Maps</button><button class="bt sec" data-a="cerrar">Cancelar</button>
+      <p class="peq">Con la app de Google Maps caben 9 paradas; en el navegador, solo 3.</p>`);
+  },
+  'ruta-ok'() {
+    const elegidos = [...document.querySelectorAll('#hoja input[type=checkbox]:checked')].map((c) => lead(c.dataset.id)).filter(Boolean);
+    if (!elegidos.length) return ($('#h-err').textContent = 'Elige al menos una parada.');
+    if (elegidos.length > 9) return ($('#h-err').textContent = 'Como máximo 9 paradas. Quita alguna.');
+    window.open(urlRuta(elegidos), '_blank', 'noopener');
+    cierraHoja();
+  },
+  'copia-luego'() { E.copiaLuego = masDias(3); guardar(); pinta(); },
+  apunta() {
+    const l = lead(idActual());
+    const op = ['visita', 'dossier', 'carta', 'llamada', 'mensaje', 'instagram'];
+    if (l.tipo === 'intermediario') op.unshift('formulario');
+    if (l.instagram && l.tipo !== 'comunidad') op.push('dm');
+    hoja(`<h3>¿Qué has hecho?</h3>${op.map((t) => `<button class="bt" data-a="toque" data-t="${t}"><span class="ic">${TOQUES[t][0]}</span>${TOQUES[t][1]}</button>`).join('')}
+      <button class="bt sec" data-a="cerrar">Cancelar</button>`);
+  },
+  'pend-ok'(el) {
+    contactoHecho(el.dataset.id, el.dataset.canal, $('#h-nota').value.trim());
+    cierraHoja(); pinta(); aviso('Apuntado. Está en Seguimiento');
+  },
+  'pend-nada'(el) {
+    contactoHecho(el.dataset.id, 'Llamada sin respuesta', $('#h-nota').value.trim());
+    cambia(el.dataset.id, (o) => { if (o.etapa === 'esperando') o.proxima = masDias(3); });
+    cierraHoja(); pinta(); aviso('Apuntado. Vuelve a intentarlo en 3 días');
+  },
+  calendario() { aviso('Abriendo el calendario…'); },
   'pon-ig'() {
     const l = lead(idActual());
     hoja(`<h3>Instagram de ${esc(l.nombre)}</h3><p class="peq">Escribe su usuario o pega el enlace de su perfil.</p>
@@ -612,7 +706,6 @@ const A = {
     cambia(idActual(), (o) => { o.etapa = e; o.proxima = e === 'propuesta' ? masDias(7) : e === 'esperando' ? masDias(14) : null; anota(o, e === 'esperando' ? 'Vuelve a seguimiento' : ETAPAS[e]); });
     pinta(); aviso(ETAPAS[e]);
   },
-  llamada() { contactoHecho(idActual(), 'Llamada'); setTimeout(pinta, 300); },
   descarta() { cambia(idActual(), (o, l) => (o.descartado = !l.descartado)); pinta(); },
   nocontactar() {
     const id = idActual(), l = lead(id);
@@ -703,7 +796,7 @@ const A = {
   filtro(el) { FILTRO.etapa = el.dataset.v; pinta(); },
 
   async copia() { try { await navigator.clipboard.writeText($('#txt').value); aviso('Texto copiado'); } catch (e) { $('#txt').select(); aviso('Selecciona y copia el texto'); } },
-  registra(tipo) { const id = idActual.de(); if (id) contactoHecho(id, tipo); },
+  registra(tipo) { const id = idActual.de(); if (id) espera(id, tipo); },
   'abre-correo'(el) { A.registra('Email'); location.href = `mailto:${el.dataset.to}?subject=${encodeURIComponent(location.hash.includes('/consulta/') ? 'Consulta' : 'Información sobre el mural')}&body=${encodeURIComponent($('#txt').value)}`; },
   'abre-wa'(el) { A.registra('WhatsApp'); window.open(`https://wa.me/${el.dataset.to}?text=${encodeURIComponent($('#txt').value)}`, '_blank', 'noopener'); },
   'imprime-carta'() { V.carta.txt = $('#txt').value; ir('#/carta'); },
@@ -716,11 +809,14 @@ const A = {
     guardar(); pinta(); aviso('Ajustes guardados');
   },
   async exporta() {
-    E.copia = new Date().toISOString(); await guardar();
+    E.copia = new Date().toISOString(); E.copiaLuego = null;
     const archivo = new File([JSON.stringify({ app: 'murales-clientes', estado: E, fotos })], `murales-copia-${iso()}.json`, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [archivo] })) { try { await navigator.share({ files: [archivo], title: 'Copia de seguridad' }); pinta(); return; } catch (e) { /* cancelado: descarga normal */ } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click();
-    pinta(); aviso('Copia guardada en Descargas');
+    let compartido = false;
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      try { await navigator.share({ files: [archivo], title: 'Copia de seguridad de Murales' }); compartido = true; } catch (e) { if (e && e.name === 'AbortError') { E.copia = null; return pinta(); } }
+    }
+    if (!compartido) { const a = document.createElement('a'); a.href = URL.createObjectURL(archivo); a.download = archivo.name; a.click(); }
+    await guardar(); pinta(); aviso(compartido ? 'Copia guardada' : 'Copia guardada en Descargas');
   },
   'borra-todo'() {
     confirma('Borrar todo', 'Se borrarán tus notas, fotos y contactos de este teléfono. La lista de No contactar también. No se puede deshacer.', 'Borrar todo', async () => {

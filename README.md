@@ -32,6 +32,17 @@ A free phone web app, in Spanish, that gives a mural artist a short weekly list 
 - **Calle**: add something seen on the street with a photo, location and, if visible, the phone number on the sign. It is saved straight into her favourites.
 - **Más**: her finished murals, templates and letters, the printable dossier, settings and backup, and the rules.
 
+## Built for her iPhone
+
+The app is only meant to be used on a phone, from the home-screen icon.
+
+- **Contact page:** a fixed bar at the bottom with Llamar, Escribir and Cómo llegar, and one "Apuntar contacto" button that opens the list of what she did.
+- **"¿Has contactado?":** after she taps call, opens her mail or WhatsApp from a template, or opens a contact's Instagram, the app asks on her return whether it happened and logs it. For calls there is also "No contestaron", which sets a retry in three days.
+- **Calendar:** "Añadir al calendario" next to a follow-up date creates an all-day event with a 9:00 reminder.
+- **Ruta de visitas:** under her favourites to contact, she ticks up to nine and Google Maps opens with all the stops, ordered nearest-first.
+- **Backup banner:** once she has data and no backup in the last seven days, the first tab shows "Guarda una copia de tus datos" with one button. "Ahora no" hides it for three days.
+- **iPhone details:** content keeps clear of the notch and home bar, text fields don't trigger zoom, and buttons are sized for a thumb.
+
 ## How the ranking works
 
 Each contact gets points behind the scenes; the reasons are listed on its page under "puntos · por qué".

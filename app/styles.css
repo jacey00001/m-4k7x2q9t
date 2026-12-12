@@ -200,8 +200,9 @@ ul.log li:last-child { border-bottom: 0; }
 
 /* --- en los tres niveles: título a rotulador y goteo irregular, distinto en cada pantalla --- */
 .banda { --alto-gotas: 58px; padding-bottom: calc(var(--alto-gotas) + 4px); min-height: calc(92px + var(--alto-gotas)); margin-bottom: -4px;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--alto-gotas) + 1px) no-repeat, var(--gotas) bottom / 100% var(--alto-gotas) no-repeat;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--alto-gotas) + 1px) no-repeat, var(--gotas) bottom / 100% var(--alto-gotas) no-repeat; pointer-events: none; }
+  -webkit-mask-image: linear-gradient(#000, #000), var(--gotas); mask-image: linear-gradient(#000, #000), var(--gotas);
+  -webkit-mask-size: 100% calc(100% - var(--alto-gotas) + 1px), 100% var(--alto-gotas); mask-size: 100% calc(100% - var(--alto-gotas) + 1px), 100% var(--alto-gotas);
+  -webkit-mask-position: top, bottom; mask-position: top, bottom; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; pointer-events: none; }
 .banda::after { content: none; }
 .banda h1 { font-family: "Marker", "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: 27px; letter-spacing: .03em; line-height: 1.05; }
 .banda + * { position: relative; }
@@ -248,8 +249,42 @@ html[data-obra="mas"]   { --spray: linear-gradient(105deg, #b02a1f 0%, #d2521a 4
 body { background: var(--salpica-a, none) right -120px top 230px / 240px no-repeat fixed, var(--salpica-b, none) left -140px bottom 70px / 270px no-repeat fixed, var(--fondo); }
 .lista10, .segs { background: var(--papel); }
 .estilo-equilibrado .bt.pri, .estilo-equilibrado .chip.on, .estilo-equilibrado .seg.on { background: var(--spray); color: #fff; border-color: transparent;
-  -webkit-mask: var(--brocha) center / 100% 100% no-repeat; mask: var(--brocha) center / 100% 100% no-repeat; }
+  -webkit-mask-image: var(--brocha); mask-image: var(--brocha); -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .estilo-equilibrado .bt.pri { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); min-height: 52px; }
 .estilo-equilibrado .chip.on, .estilo-equilibrado .seg.on { text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
 .estilo-equilibrado .seg.on { background-size: 100% 100%; }
 @media print { body { background: #fff; } }
+
+
+/* =====================================================================
+   Solo móvil (iPhone): barra fija para el pulgar, zonas seguras y gestos
+   ===================================================================== */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+a, button, label, .chip, .bt, .seg, .ab, .est { touch-action: manipulation; }
+#nav, .bt, .chip, .seg, .ab, .est, .pl, .banda { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, select, textarea, textarea.alto { font-size: 16px; }   /* por debajo de 16 px el iPhone amplía la pantalla al escribir */
+main { padding-top: calc(16px + env(safe-area-inset-top)); }
+.banda { margin-top: calc(-16px - env(safe-area-inset-top)); }
+.sin-banda body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--spray); z-index: 6; }
+#mapa { height: calc(100dvh - 440px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+
+.barra-accion { position: fixed; left: 0; right: 0; bottom: var(--alto-nav, calc(66px + env(safe-area-inset-bottom))); z-index: 4; display: flex; gap: 8px;
+  padding: 8px 12px; background: rgba(255, 255, 255, .97); border-top: 1.5px solid var(--linea); }
+.ab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; background: var(--papel); color: var(--tinta);
+  border: 1.5px solid var(--linea); border-radius: 18px 23px 16px 21px / 21px 16px 23px 18px; text-decoration: none; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; }
+.ab:nth-child(2) { border-radius: 23px 17px 21px 16px / 16px 21px 17px 23px; }
+.ab .ic { font-size: 20px; line-height: 1.1; }
+.ab.off { opacity: .32; }
+.ab:active, .bt:active, .chip:active, .seg:active { transform: scale(.97); }
+.hueco-barra { height: 82px; }
+.atajos { margin: 4px 0 6px; }
+.atajos .chip { text-decoration: none; display: inline-flex; align-items: center; }
+.marca { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--linea-suave); margin: 0; text-transform: none; letter-spacing: 0; color: var(--tinta); font-size: 15px; }
+.marca input { width: 24px; height: 24px; flex: none; accent-color: var(--tinta); }
+.marca span { display: flex; flex-direction: column; min-width: 0; }
+.marca small { color: var(--suave); }
+.nota.copia { border: 1.5px solid var(--ambar); }
+.nota.copia .bt { margin-bottom: 0; }
