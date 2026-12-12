@@ -1,0 +1,3052 @@
+{
+ "actualizado": "2026-12-11",
+ "leads": [
+  {
+   "id": "s-gremi-de-garatges-de-barcelona-i-provinc",
+   "nombre": "Gremi de Garatges de Barcelona i Província",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Rambla de Catalunya 41, 1r, 08007",
+   "cp": "08007",
+   "emails": [
+    "gremio@gremiodegarages.net"
+   ],
+   "telefono": "(+34) 934 883 197",
+   "web": "https://www.gremidegaratges.com",
+   "instagram": "",
+   "porQue": "Agrupa unos 460 aparcamientos en Barcelona y cerca de 600 en la provincia; casi todos son garajes privados con una sola persona que decide.",
+   "nota": "460 car parks in Barcelona, about 600 in the province; mostly small private garages with one decision-maker",
+   "responsable": true,
+   "fuente": [
+    "https://www.gremidegaratges.com/contacte/",
+    "https://www.gremidegaratges.com/es/el-gremio/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.389914,
+   "lng": 2.164776
+  },
+  {
+   "id": "s-cafbl",
+   "nombre": "CAFBL",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "C/ Mallorca 214, local, 08008; public hours 8:30–14:00",
+   "cp": "08008",
+   "emails": [
+    "rp@cafbl.cat",
+    "premsa@cafbl.cat"
+   ],
+   "telefono": "+34 934 510 202",
+   "web": "https://www.cafbl.cat",
+   "instagram": "",
+   "porQue": "Colegio de administradores de fincas: llega a todos los colegiados. Pregunta por opciones económicas de colaboración.",
+   "nota": "Reaches all collegiate administrators; sponsorship page invites enquiries. Ask about low-cost options (supplier talk, presence at the Trobada) — Col·legi d'Administradors de Finques de Barcelona-Lleida",
+   "responsable": true,
+   "fuente": [
+    "https://www.cafbl.cat/el-collegi/el-collegi-patrocinadors/",
+    "https://www.cafbl.cat/comunicacio-departament-de-comunicacio/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.39101,
+   "lng": 2.158995
+  },
+  {
+   "id": "s-revista-consell",
+   "nombre": "Revista Consell",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "redaccio@revistaconsell.com"
+   ],
+   "telefono": "93 451 02 02",
+   "web": "https://www.revistaconsell.com",
+   "instagram": "",
+   "porQue": "Revista de los administradores colegiados: propón un artículo con fotos de antes y después de una entrada de garaje.",
+   "nota": "Editorial route to administrators: an article idea on murals at tagged garage entrances, with before/after photos — magazine of Catalonia's collegiate administrators; issue 147 dated 13 Jun 2026",
+   "responsable": false,
+   "fuente": [
+    "https://www.revistaconsell.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-grup-balsells",
+   "nombre": "Grup Balsells",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Cartagena 241, 08025; Poblenou (Pg. Taulat 233); Carmel (Conca de Tremp 26)",
+   "cp": "08025",
+   "emails": [
+    "finques@grupbalsells.com",
+    "info@grupbalsells.com"
+   ],
+   "telefono": "934 504 143",
+   "web": "https://www.grupbalsells.com",
+   "instagram": "",
+   "porQue": "Administra más de 100 comunidades y tiene un departamento de fincas con responsable.",
+   "nota": "\"More than 100 communities\"; publishes a named head of the communities department",
+   "responsable": true,
+   "fuente": [
+    "https://www.grupbalsells.com/administracio-de-finques/",
+    "https://www.grupbalsells.com/el-teu-equip/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.407848,
+   "lng": 2.178533
+  },
+  {
+   "id": "s-marfin-gestion",
+   "nombre": "Marfin Gestión",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "L'Hospitalet",
+   "direccion": "Av. Dr. Ramon Solanich i Riera 13-15, 08906 L'Hospitalet",
+   "cp": "",
+   "emails": [
+    "marfingestion@marfingestion.es"
+   ],
+   "telefono": "93 438 31 50",
+   "web": "https://marfingestion.com",
+   "instagram": "",
+   "porQue": "Administra un gran número de comunidades en L'Hospitalet y tiene arquitecta propia.",
+   "nota": "\"A large number\" of communities in L'Hospitalet; in-house architect",
+   "responsable": true,
+   "fuente": [
+    "https://marfingestion.com/",
+    "https://marfingestion.com/equipo-politica-de-calidad/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-fincas-lloreda-s-l",
+   "nombre": "Fincas Lloreda S.L.",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Badalona",
+   "direccion": "Av. Salvador Espriu 19-20, 08917 Badalona",
+   "cp": "",
+   "emails": [
+    "info@fincaslloreda.com"
+   ],
+   "telefono": "934 60 18 99",
+   "web": "https://www.fincaslloreda.com",
+   "instagram": "",
+   "porQue": "Más de 300 comunidades en Badalona.",
+   "nota": "300+ communities, 14,000+ properties; founded 1998",
+   "responsable": true,
+   "fuente": [
+    "https://www.fincaslloreda.com/",
+    "https://fincaslloreda.com/coneix-nos/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.447949,
+   "lng": 2.233971
+  },
+  {
+   "id": "s-finques-badalona",
+   "nombre": "Finques Badalona",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Badalona",
+   "direccion": "Laietània 17, Badalona",
+   "cp": "",
+   "emails": [
+    "info@finquesbadalona.com"
+   ],
+   "telefono": "93 384 00 00",
+   "web": "https://finquesbadalona.com",
+   "instagram": "",
+   "porQue": "Más de 400 comunidades en Badalona (dato propio).",
+   "nota": "400+ communities (described as a past milestone); founded 1984",
+   "responsable": true,
+   "fuente": [
+    "https://finquesbadalona.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.453149,
+   "lng": 2.247813
+  },
+  {
+   "id": "s-llunell-finques",
+   "nombre": "Llunell Finques",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Cugat",
+   "direccion": "Indústria 20, 08173 Sant Cugat",
+   "cp": "",
+   "emails": [
+    "info@llunellfinques.com"
+   ],
+   "telefono": "93 590 21 21",
+   "web": "https://llunellfinques.com",
+   "instagram": "",
+   "porQue": "Administradora colegiada en Sant Cugat desde 2004.",
+   "nota": "Named collegiate principal; office since 2004",
+   "responsable": true,
+   "fuente": [
+    "https://llunellfinques.com/qui-som"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.474856,
+   "lng": 2.083233
+  },
+  {
+   "id": "s-grup-solfinc",
+   "nombre": "Grup Solfinc",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Sicília 253, àtic, 08025; Pl. Sagrada Família 7",
+   "cp": "08025",
+   "emails": [
+    "finques@solfinc.com"
+   ],
+   "telefono": "934 588 305",
+   "web": "https://www.solfinc.com",
+   "instagram": "",
+   "porQue": "Más de 250 comunidades y 7.000 viviendas; web en catalán, castellano e inglés.",
+   "nota": "\"More than 250 communities\", 7,000 homes; since 1977; site in CA/ES/EN",
+   "responsable": false,
+   "fuente": [
+    "https://www.solfinc.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.403059,
+   "lng": 2.17135
+  },
+  {
+   "id": "s-comunitats-bcn-s-c-c-l",
+   "nombre": "Comunitats BCN S.C.C.L.",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Martí",
+   "direccion": "Gran Via de les Corts Catalanes 911, local 1, 08018",
+   "cp": "08018",
+   "emails": [
+    "contacta@comunitatsbcn.cat"
+   ],
+   "telefono": "93 328 45 67",
+   "web": "https://comunitatsbcn.cat",
+   "instagram": "",
+   "porQue": "Cooperativa que administra 160 comunidades.",
+   "nota": "Cooperative managing 160 communities; Q-CAF seal",
+   "responsable": false,
+   "fuente": [
+    "https://comunitatsbcn.cat/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.406669,
+   "lng": 2.191596
+  },
+  {
+   "id": "s-finques-feliu",
+   "nombre": "Finques Feliu",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "administration office Via Augusta 143, 3º, 08021; offices in Les Corts, Sant Cugat, Badalona, Cornellà, Sant Joan Despí, Sant Just, Cerdanyola, Rubí, Terrassa",
+   "cp": "08021",
+   "emails": [],
+   "telefono": "93 200 59 79",
+   "web": "https://finquesfeliu.es",
+   "instagram": "",
+   "porQue": "La cartera más grande encontrada: 1.335 comunidades. Compra centralizada: una sola gestión a nivel de grupo.",
+   "nota": "Largest portfolio found: 1,335 communities; purchasing looks centralised, so approach once at group level, not office by office — Grup Housfy since 2023",
+   "responsable": false,
+   "fuente": [
+    "https://finquesfeliu.es/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.399412,
+   "lng": 2.144467
+  },
+  {
+   "id": "s-cambra-de-la-propietat-urbana-de-barcelo",
+   "nombre": "Cambra de la Propietat Urbana de Barcelona",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "Ciutat Vella",
+   "direccion": "Via Laietana 22, 08003; Les Corts (Can Bruixa 4); Sarrià (Capità Arenas 38-40)",
+   "cp": "08003",
+   "emails": [
+    "finques@cpubcn.com",
+    "info@cpubcn.com",
+    "lescorts@cpubcn.com"
+   ],
+   "telefono": "93 295 49 01",
+   "web": "https://www.cpubcn.com",
+   "instagram": "",
+   "porQue": "Llega a propietarios de edificios enteros (sin junta) y también administra comunidades.",
+   "nota": "Owners' institution reaching sole owners of whole buildings (no junta needed); also administers communities",
+   "responsable": false,
+   "fuente": [
+    "https://www.cpubcn.com/servei/comunitats-de-propietaris/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.384143,
+   "lng": 2.178657
+  },
+  {
+   "id": "s-grup-nn-nn-wallery",
+   "nombre": "Grup NN : NN Wallery",
+   "tipo": "promotor",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Urgell 230, 08036",
+   "cp": "08036",
+   "emails": [],
+   "telefono": "",
+   "web": "https://www.grupnn.com",
+   "instagram": "",
+   "porQue": "Promotora y propietaria de edificios con programa de arte propio (NN Wallery): único precedente documentado de murales en persianas y puertas. Los artistas entran por invitación.",
+   "nota": "Only documented precedent for murals on car-park shutters and doors; best single strategic fit, but artists are invited via Norma Editorial and Il·lacions — Núñez i Navarro",
+   "responsable": false,
+   "fuente": [
+    "https://www.grupnn.com/en/impact-sustainability/social",
+    "https://www.que.es/2022/11/22/nunez-i-navarro-se-decanta-por-el-arte-urbano-con-nn-wallery/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.389532,
+   "lng": 2.149027
+  },
+  {
+   "id": "s-gremi-d-empreses-de-pintura-de-barcelona",
+   "nombre": "Gremi d'Empreses de Pintura de Barcelona i Comarques",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@gremipintors.com"
+   ],
+   "telefono": "93 488 12 88",
+   "web": "https://www.gremipintors.com",
+   "instagram": "",
+   "porQue": "Pintores que repintan fachadas y garajes: pueden ofrecer tu mural como extra.",
+   "nota": "Painting contractors who repaint façades and garages could add a mural as an upsell; has a member directory — address C/ Diputació 297 per municipal guide",
+   "responsable": false,
+   "fuente": [
+    "https://www.gremipintors.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-rebobinart",
+   "nombre": "Rebobinart",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "Sant Andreu",
+   "direccion": "C/ Cardenal Tedeschini 69 bxs, 08027",
+   "cp": "08027",
+   "emails": [
+    "info@rebobinart.com"
+   ],
+   "telefono": "+34 931 73 22 66",
+   "web": "https://www.rebobinart.com",
+   "instagram": "rebobinart",
+   "porQue": "Red de más de 500 artistas; propone 2 o 3 artistas por encargo de empresa y dirige el programa municipal de persianas.",
+   "nota": "500+ artist network; proposes 2–3 artists per corporate brief; artistic director of the shutter programme; curator for Livensa; BSM is a client",
+   "responsable": false,
+   "fuente": [
+    "https://www.rebobinart.com/",
+    "https://www.rebobinart.com/ca/requisits-pintar-murals/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.426938,
+   "lng": 2.180278
+  },
+  {
+   "id": "s-pintalis",
+   "nombre": "Pintalis",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "hola@pintalis.com"
+   ],
+   "telefono": "+34 618 212 826",
+   "web": "https://pintalis.com",
+   "instagram": "",
+   "porQue": "Bolsa de encargos gratuita para artistas; el presupuesto de cada anuncio va íntegro al artista.",
+   "nota": "Free artist job board; each listing's budget goes \"in full to the artist\"",
+   "responsable": false,
+   "fuente": [
+    "https://pintalis.com/contacto/",
+    "https://pintalis.com/empleo"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-street-art-barcelona",
+   "nombre": "Street Art Barcelona",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@streetartbcn.com"
+   ],
+   "telefono": "",
+   "web": "https://www.streetartbcn.com",
+   "instagram": "",
+   "porQue": "Plataforma que conecta marcas con artistas.",
+   "nota": "Platform that acts as an agency \"connecting brands with\" artists — SAB",
+   "responsable": false,
+   "fuente": [
+    "https://www.streetartbcn.com/contact/",
+    "https://www.streetartbcn.com/about/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-b-murals",
+   "nombre": "B-Murals",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "Sant Andreu",
+   "direccion": "C/ Ferran Turné 1-11, 08027",
+   "cp": "08027",
+   "emails": [
+    "hola@bmurals.com",
+    "produccio@bmurals.com"
+   ],
+   "telefono": "627 69 88 42",
+   "web": "https://bmurals.com",
+   "instagram": "",
+   "porQue": "Registro abierto de artistas para talleres y murales participativos; encaja con la arteterapia.",
+   "nota": "Open registration for artists for workshops and participatory murals; open calls; fits the art-therapy profile — Nau Bostik",
+   "responsable": true,
+   "fuente": [
+    "https://bmurals.com/",
+    "https://difusor.org/contacte/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.424277,
+   "lng": 2.192916
+  },
+  {
+   "id": "s-barcelona-creativity-design-foundation",
+   "nombre": "Barcelona Creativity & Design Foundation",
+   "tipo": "gremio",
+   "segmento": "comercio",
+   "zona": "",
+   "direccion": "Disseny Hub, Pl. de les Glòries Catalanes 37-38",
+   "cp": "",
+   "emails": [
+    "info@bcd.es"
+   ],
+   "telefono": "+34 932 566 733",
+   "web": "https://www.bcd.es",
+   "instagram": "",
+   "porQue": "Organiza «Persianes que fan barri» (185 comercios en 2026) y la Barcelona Design Week.",
+   "nota": "Organiser of \"Persianes que fan barri\" (185 shops, 2026) and Barcelona Design Week — BCD",
+   "responsable": false,
+   "fuente": [
+    "https://www.bcd.es/en/?p=13148"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.402572,
+   "lng": 2.188002
+  },
+  {
+   "id": "s-barcelona-oberta",
+   "nombre": "Barcelona Oberta",
+   "tipo": "gremio",
+   "segmento": "comercio",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "direccio@barcelonaoberta.cat",
+    "institucional@barcelonaoberta.cat",
+    "projectes@barcelonaoberta.cat"
+   ],
+   "telefono": "",
+   "web": "https://barcelonaoberta.cat",
+   "instagram": "",
+   "porQue": "Unión de ejes comerciales del centro; tiene responsable de proyectos.",
+   "nota": "Publishes a named projects lead; members include Passeig de Gràcia, Born Comerç, Amics de La Rambla, Creu Coberta — union of city-centre shopping axes",
+   "responsable": true,
+   "fuente": [
+    "https://barcelonaoberta.cat/contacte/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-barcelona-comerc",
+   "nombre": "Barcelona Comerç",
+   "tipo": "gremio",
+   "segmento": "comercio",
+   "zona": "Ciutat Vella",
+   "direccion": "C/ Ferlandina 25, 08001",
+   "cp": "08001",
+   "emails": [
+    "fundacio@eixosbcn.barcelona"
+   ],
+   "telefono": "934 436 346",
+   "web": "https://www.eixosbcn.barcelona",
+   "instagram": "",
+   "porQue": "Federación de 24 ejes comerciales de barrio con más de 5.000 comercios.",
+   "nota": "Federation of 24 neighbourhood eixos with 5,000+ shops — Fundació Barcelona Comerç",
+   "responsable": true,
+   "fuente": [
+    "https://www.eixosbcn.barcelona/contacte",
+    "https://beteve.cat/economia/prosper-puig-deixa-presidencia-barcelona-comerc/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.382602,
+   "lng": 2.166465
+  },
+  {
+   "id": "s-gremi-de-restauracio-de-barcelona",
+   "nombre": "Gremi de Restauració de Barcelona",
+   "tipo": "gremio",
+   "segmento": "hosteleria",
+   "zona": "Eixample",
+   "direccion": "Gran Via 481 bxs, 08015",
+   "cp": "08015",
+   "emails": [
+    "partners@gremirestauracio.com",
+    "traspassos@gremirestauracio.com",
+    "secretaria@gremirestauracio.com"
+   ],
+   "telefono": "933 018 891",
+   "web": "https://www.gremirestauracio.com",
+   "instagram": "",
+   "porQue": "Programa de partners y servicio de traspasos: los nuevos dueños reforman el local.",
+   "nota": "Partner programme; \"Traspassos\" desk signals new owners about to refit",
+   "responsable": true,
+   "fuente": [
+    "https://www.gremirestauracio.com/contacte"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.380359,
+   "lng": 2.155532
+  },
+  {
+   "id": "s-yurbban-hospitality-group",
+   "nombre": "Yurbban Hospitality Group",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "Ciutat Vella",
+   "direccion": "Via Laietana 45, 6-2, 08003",
+   "cp": "08003",
+   "emails": [
+    "info@yurbban.com",
+    "expansion@yurbban.com"
+   ],
+   "telefono": "+34 931 600 303",
+   "web": "https://yurbban.com",
+   "instagram": "",
+   "porQue": "Operador hotelero de Barcelona con muchos alojamientos en la ciudad.",
+   "nota": "Barcelona-based operator with many local properties (check which are open and which are pipeline)",
+   "responsable": false,
+   "fuente": [
+    "https://yurbban.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.386782,
+   "lng": 2.174806
+  },
+  {
+   "id": "s-almanac-barcelona",
+   "nombre": "Almanac Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "Gran Via 619-621",
+   "cp": "",
+   "emails": [
+    "welcome.barcelona@almanachotels.com"
+   ],
+   "telefono": "+34 93 0187000",
+   "web": "https://www.almanachotels.com",
+   "instagram": "",
+   "porQue": "Tiene una «Art Floor» con artistas locales desde octubre de 2025.",
+   "nota": "\"Art Floor\" with locally based artists since Oct 2025, more scheduled",
+   "responsable": true,
+   "fuente": [
+    "https://www.almanachotels.com/barcelona/",
+    "https://galeriemagazine.com/hotel-of-the-week-almanac-barcelona/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.390558,
+   "lng": 2.169263
+  },
+  {
+   "id": "s-meininger-hotel-barcelona-fira-gran-via",
+   "nombre": "MEININGER Hotel Barcelona Fira Gran Via",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://www.meininger-hotels.com",
+   "instagram": "",
+   "porQue": "Abrió en junio de 2026 con lounge, bar y tres terrazas; no se menciona arte.",
+   "nota": "Opened 25 Jun 2026 with lounge, bar and three terraces; no art mentioned in the release or trade press — L'Hospitalet side of the Fira",
+   "responsable": true,
+   "fuente": [
+    "https://www.meininger-hotels.com/en/press/press-releases/meininger-arrives-in-barcelona/",
+    "https://www.hosteltur.com/176938_meininger-inicia-en-barcelona-su-expansion-por-espana-con-un-hotel-hibrido.html"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-hotel-pulitzer-barcelona",
+   "nombre": "Hotel Pulitzer Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "C/ Bergara 8",
+   "cp": "",
+   "emails": [
+    "marketing@pulitzerhotels.com",
+    "events@pulitzerhotels.com"
+   ],
+   "telefono": "+34 683 650 273",
+   "web": "https://www.hotelpulitzer.es",
+   "instagram": "",
+   "porQue": "Publica una línea directa de marketing.",
+   "nota": "Publishes a dedicated marketing line — Pulitzer Hotels; also Hotel Regina",
+   "responsable": true,
+   "fuente": [
+    "https://www.hotelpulitzer.es/en/contact/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.386127,
+   "lng": 2.168353
+  },
+  {
+   "id": "s-grupo-isabella-s",
+   "nombre": "Grupo Isabella's",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "office C/ Muntaner 340, 2-1, 08021",
+   "cp": "08021",
+   "emails": [
+    "hello@grupoisabellas.com",
+    "comunicacion@grupoisabellas.com",
+    "eventos@grupoisabellas.com"
+   ],
+   "telefono": "",
+   "web": "https://grupoisabellas.com",
+   "instagram": "grupoisabellas",
+   "porQue": "Interiores muy decorados y pensados para Instagram; su interiorista acredita a un muralista.",
+   "nota": "Highly decorated, Instagram-led interiors; expanding; its designer credits a named muralist at Isabella's Llafranch",
+   "responsable": false,
+   "fuente": [
+    "https://grupoisabellas.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 1,
+   "lat": 41.398224,
+   "lng": 2.14426
+  },
+  {
+   "id": "s-flax-kale-teresa-carles",
+   "nombre": "Flax & Kale / Teresa Carles",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "hola@flaxandkale.com"
+   ],
+   "telefono": "+34 933 17 56 64",
+   "web": "https://flaxandkale.com",
+   "instagram": "flaxandkale",
+   "porQue": "Marca de color y naturaleza, cercana a tu temática.",
+   "nota": "Colour and nature brand world close to her subject matter",
+   "responsable": false,
+   "fuente": [
+    "https://flaxandkale.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-grupo-varela",
+   "nombre": "Grupo Varela",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@grupovarela.es"
+   ],
+   "telefono": "932 001 348",
+   "web": "https://grupovarela.es",
+   "instagram": "",
+   "porQue": "Grupo pequeño llevado por sus dueños, con restaurante de playa en Badalona.",
+   "nota": "Small owner-run group with a beach restaurant in the metro area — La Xarxa, Varela, Bodega La Puntual, Galante, L'Estupendu on Badalona beach",
+   "responsable": false,
+   "fuente": [
+    "https://grupovarela.es/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-el-equipo-creativo",
+   "nombre": "El Equipo Creativo",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@elequipocreativo.com"
+   ],
+   "telefono": "",
+   "web": "https://www.elequipocreativo.com",
+   "instagram": "",
+   "porQue": "Dice trabajar con artistas locales; murales en el hotel Palau Fugit.",
+   "nota": "States it works with local artists; murals by local artists at Palau Fugit — hospitality interiors",
+   "responsable": true,
+   "fuente": [
+    "https://www.elequipocreativo.com/contact",
+    "https://www.elequipocreativo.com/project/palau-fugit"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-quintana-partners",
+   "nombre": "Quintana Partners",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@quintanapartners.com"
+   ],
+   "telefono": "+34 932 694 899",
+   "web": "https://www.quintanapartners.com",
+   "instagram": "",
+   "porQue": "Acredita un mural de autor en Isabella's Llafranch.",
+   "nota": "Credits \"a mural by Jorge Parra\" at Isabella's Llafranch; hand-painted ceiling at Hotel Beau Manoir; 25+ staff",
+   "responsable": true,
+   "fuente": [
+    "https://www.quintanapartners.com/about",
+    "https://quintanapartners.com/projects/isabellas-llafranch/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-external-reference",
+   "nombre": "External Reference",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "studio@externalreference.com"
+   ],
+   "telefono": "+34 646 514 838",
+   "web": "https://externalreference.com",
+   "instagram": "",
+   "porQue": "Usa murales y gráfica tipo grafiti en sus proyectos.",
+   "nota": "Textured mural and graffiti-style graphics in its projects; designed Vicio offices",
+   "responsable": true,
+   "fuente": [
+    "https://externalreference.com/studio/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-coblonal-interiorismo",
+   "nombre": "Coblonal Interiorismo",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@coblonal.com"
+   ],
+   "telefono": "932 18 09 99",
+   "web": "https://coblonal.com",
+   "instagram": "",
+   "porQue": "Figuras pintadas a mano en el restaurante Jiribilla (2024).",
+   "nota": "Hand-painted figures at Jiribilla restaurant, Sant Antoni, 2024",
+   "responsable": true,
+   "fuente": [
+    "https://coblonal.com/estudio/",
+    "https://coblonal.com/pr/restaurante-jiribilla/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-lagranja-design",
+   "nombre": "Lagranja Design",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@lagranjadesign.com",
+    "barcelona@lagranjadesign.com",
+    "newbusiness@lagranjadesign.com"
+   ],
+   "telefono": "",
+   "web": "https://lagranjadesign.com",
+   "instagram": "",
+   "porQue": "Trabajo de ilustrador en una oficina; diseñó oficinas en el 22@.",
+   "nota": "Illustrator's work in the Xcelirate office ; designed Jungle offices in 22@",
+   "responsable": true,
+   "fuente": [
+    "https://lagranjadesign.com/contact/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-tarruella-trenchs-studio",
+   "nombre": "Tarruella Trenchs Studio",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "studio@tarruellatrenchs.com"
+   ],
+   "telefono": "",
+   "web": "https://tarruellatrenchs.com",
+   "instagram": "",
+   "porQue": "Muchos restaurantes y hoteles en su cartera.",
+   "nota": "Heavy restaurant and hotel portfolio; publishes a business-development lead",
+   "responsable": true,
+   "fuente": [
+    "https://tarruellatrenchs.com/en/contact",
+    "https://tarruellatrenchs.com/en/studio"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-toormix",
+   "nombre": "Toormix",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "collaborate@toormix.studio",
+    "info@toormix.com"
+   ],
+   "telefono": "+34 934 869 090",
+   "web": "https://toormix.com",
+   "instagram": "",
+   "porQue": "Publica un buzón para colaboradores.",
+   "nota": "Publishes a dedicated collaborators inbox — branding and digital design",
+   "responsable": false,
+   "fuente": [
+    "https://toormix.com/"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-mob-makers-of-barcelona",
+   "nombre": "MOB – Makers of Barcelona",
+   "tipo": "estudio",
+   "segmento": "diseno",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "hello@mob-barcelona.com"
+   ],
+   "telefono": "",
+   "web": "https://mob-barcelona.com",
+   "instagram": "",
+   "porQue": "Coworking con mercado de ilustradores y convocatoria abierta de espacio.",
+   "nota": "Runs the \"WeDraw\" illustrators market and an \"Espai Fusió\" open call — coworking",
+   "responsable": true,
+   "fuente": [
+    "https://mob-barcelona.com/en/about",
+    "https://mob-barcelona.com/en/journal/espai-fusio-open-call"
+   ],
+   "verificado": true,
+   "prioridad": 1
+  },
+  {
+   "id": "s-forcadell",
+   "nombre": "Forcadell",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Pl. Universitat 3, 08007 (HQ); Muntaner 500; Gavà, Mollet, Sabadell, Terrassa, Granollers",
+   "cp": "08007",
+   "emails": [
+    "info@forcadell.com",
+    "info@forcadellsantgervasi.com",
+    "gava@forcadell.com"
+   ],
+   "telefono": "934 965 400",
+   "web": "https://www.forcadell.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Large multi-office group with a communities line; count not stated",
+   "responsable": false,
+   "fuente": [
+    "https://www.forcadell.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.385028,
+   "lng": 2.163559
+  },
+  {
+   "id": "s-housfy-administracion-de-fincas",
+   "nombre": "Housfy administración de fincas",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "Pg. Valldaura 128; Buenos Aires 50; Bailèn 121; Lepant 262",
+   "cp": "",
+   "emails": [],
+   "telefono": "934 94 83 60",
+   "web": "https://housfy.com",
+   "instagram": "",
+   "porQue": "Administra unas 7.000 comunidades (dato propio).",
+   "nota": "\"1,000 to 7,000\" communities group-wide; negotiates supplier prices centrally — Finques Martínez, Finques UNA, Fincas Olivares, Prudencio González",
+   "responsable": false,
+   "fuente": [
+    "https://housfy.com/oficinas",
+    "https://housfy.com/administracion-fincas/barcelona/barcelona"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.439568,
+   "lng": 2.161265
+  },
+  {
+   "id": "s-amat-immobiliaris",
+   "nombre": "Amat Immobiliaris",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "Via Augusta (HQ), Balmes; Sant Cugat; Sant Just Desvern",
+   "cp": "",
+   "emails": [
+    "info@amatimmo.cat"
+   ],
+   "telefono": "(+34) 934 803 400",
+   "web": "https://amatimmobiliaris.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Established firm with a communities service; count not stated",
+   "responsable": false,
+   "fuente": [
+    "https://amatimmobiliaris.com/w/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.401173,
+   "lng": 2.149517,
+   "aprox": true
+  },
+  {
+   "id": "s-cleries-administracio-de-finques",
+   "nombre": "Cleries Administració de Finques",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Casp 118-120, 08013; Av. Roma 94; Vallcarca",
+   "cp": "08013",
+   "emails": [
+    "finques@cleries.com",
+    "vallcarca@cleries.com"
+   ],
+   "telefono": "932 700 055",
+   "web": "https://www.cleries.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Founded 1957; three offices",
+   "responsable": false,
+   "fuente": [
+    "https://www.cleries.com/ca/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.398653,
+   "lng": 2.183086
+  },
+  {
+   "id": "s-bourgeois-fincas",
+   "nombre": "Bourgeois Fincas",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Roger de Llúria 151, 08037; Diagonal Mar (Pg. Taulat 283)",
+   "cp": "08037",
+   "emails": [
+    "info@ebourgeois.com"
+   ],
+   "telefono": "93 415 35 35",
+   "web": "https://www.bourgeoisfincas.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"Managing communities since 1950\"",
+   "responsable": false,
+   "fuente": [
+    "https://www.bourgeoisfincas.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.398013,
+   "lng": 2.162206
+  },
+  {
+   "id": "s-fincas-almendros",
+   "nombre": "Fincas Almendros",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "Av. Pau Casals 15, 08021",
+   "cp": "08021",
+   "emails": [
+    "info@fincasalmendros.com"
+   ],
+   "telefono": "93 454 33 99",
+   "web": "https://www.fincasalmendros.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"More than 142 buildings\", 3,800+ homes; compares supplier quotes",
+   "responsable": true,
+   "fuente": [
+    "https://www.fincasalmendros.com/mejores-administradores-fincas-barcelona/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.362313,
+   "lng": 1.98325
+  },
+  {
+   "id": "s-gil-amargos",
+   "nombre": "Gil Amargós",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Comte d'Urgell 46, 08011; Trav. de les Corts 304-306",
+   "cp": "08011",
+   "emails": [
+    "santantoni@gilamargos.com",
+    "lescorts@gilamargos.com"
+   ],
+   "telefono": "93 452 50 81",
+   "web": "https://gilamargos.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"More than 50 years\"; client and supplier login portal",
+   "responsable": false,
+   "fuente": [
+    "https://gilamargos.com/lnd/administracio-de-finques-a-barcelona"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.381201,
+   "lng": 2.160362
+  },
+  {
+   "id": "s-finques-garvi",
+   "nombre": "Finques Garví",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Les Corts",
+   "direccion": "Trav. de les Corts 5, 08028 (also L'Hospitalet)",
+   "cp": "08028",
+   "emails": [
+    "info@finquesgarvi.com"
+   ],
+   "telefono": "93 480 73 50",
+   "web": "https://www.finquesgarvi.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"More than 1,000 owners\"; since 1992",
+   "responsable": false,
+   "fuente": [
+    "https://www.finquesgarvi.com/ca/serveis/administracio-comunitats-3.htm"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.376055,
+   "lng": 2.118102
+  },
+  {
+   "id": "s-finques-teixidor",
+   "nombre": "Finques Teixidor",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Comte d'Urgell 100, 08011",
+   "cp": "08011",
+   "emails": [
+    "info@finquesteixidor.com"
+   ],
+   "telefono": "93 454 26 42",
+   "web": "https://www.finquesteixidor.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Since 1951; CA/ES/EN",
+   "responsable": false,
+   "fuente": [
+    "https://www.finquesteixidor.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.541332,
+   "lng": 2.209236
+  },
+  {
+   "id": "s-finques-campanya",
+   "nombre": "Finques Campanyà",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Andreu",
+   "direccion": "Rbla. Fabra i Puig 88, 08030",
+   "cp": "08030",
+   "emails": [
+    "info@finquescampanya.com"
+   ],
+   "telefono": "933 600 910",
+   "web": "https://www.finquescampanya.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Since 1915; communities implied, not explicit",
+   "responsable": false,
+   "fuente": [
+    "https://www.finquescampanya.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.430222,
+   "lng": 2.184485
+  },
+  {
+   "id": "s-fincas-eva-servicios-inmobiliarios",
+   "nombre": "Fincas Eva Servicios Inmobiliarios",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Pg. de Sant Joan 32 / Ausiàs Marc 58, 08010",
+   "cp": "08010",
+   "emails": [
+    "comercial@fincaseva.com"
+   ],
+   "telefono": "93 265 86 65",
+   "web": "https://www.fincaseva.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"40 years of experience\"",
+   "responsable": false,
+   "fuente": [
+    "https://www.fincaseva.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.393081,
+   "lng": 2.178356
+  },
+  {
+   "id": "s-poligest",
+   "nombre": "Poligest",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Martí",
+   "direccion": "Selva de Mar 249, 08020",
+   "cp": "08020",
+   "emails": [
+    "info@poligest.com"
+   ],
+   "telefono": "933 055 186",
+   "web": "https://poligest.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "35 years; lists \"supplier control\" as a service",
+   "responsable": false,
+   "fuente": [
+    "https://poligest.com/servicios/administracion-de-fincas-y-comunidades/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.413941,
+   "lng": 2.202308
+  },
+  {
+   "id": "s-j-j-finques",
+   "nombre": "J&J Finques",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "Via Augusta 90, 08006",
+   "cp": "08006",
+   "emails": [
+    "atencioalcliente1@jjfinques.es"
+   ],
+   "telefono": "935 196 567",
+   "web": "https://www.jjfinques.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "CA/ES/EN",
+   "responsable": false,
+   "fuente": [
+    "https://www.jjfinques.es/en/community-administration/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.400966,
+   "lng": 2.150418
+  },
+  {
+   "id": "s-finques-diaz-associats",
+   "nombre": "Finques Díaz Associats",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Comte d'Urgell 96-98, 08011",
+   "cp": "08011",
+   "emails": [
+    "info@finquesdiazassociats.com"
+   ],
+   "telefono": "934 549 112",
+   "web": "https://www.finquesdiazassociats.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Small firm",
+   "responsable": false,
+   "fuente": [
+    "https://www.finquesdiazassociats.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.541463,
+   "lng": 2.209471
+  },
+  {
+   "id": "s-gestor-vecinal",
+   "nombre": "Gestor Vecinal",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Les Corts",
+   "direccion": "Rambla Brasil 53, 08028",
+   "cp": "08028",
+   "emails": [
+    "comunidades@gestorvecinal.com"
+   ],
+   "telefono": "936 55 22 55",
+   "web": "https://www.gestorvecinal.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Has a \"suppliers and works\" section — Futuralma Gestión S.L.",
+   "responsable": false,
+   "fuente": [
+    "https://www.gestorvecinal.com/administrador-fincas-barcelona"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.378655,
+   "lng": 2.129025
+  },
+  {
+   "id": "s-urbefinques-group",
+   "nombre": "Urbefinques group",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Martí",
+   "direccion": "Pg. del Taulat 279, local 8, 08019",
+   "cp": "08019",
+   "emails": [],
+   "telefono": "93 682 59 69",
+   "web": "https://www.urbefinques.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Group founded 1995; supplier selection listed as a service",
+   "responsable": false,
+   "fuente": [
+    "https://www.urbefinques.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.406066,
+   "lng": 2.213972
+  },
+  {
+   "id": "s-armadans-sancho",
+   "nombre": "Armadans Sancho",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Provença 201, 08008",
+   "cp": "08008",
+   "emails": [],
+   "telefono": "934 525 393",
+   "web": "https://www.armadanssancho.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Has a \"collaborating companies\" page — weaker",
+   "responsable": false,
+   "fuente": [
+    "https://www.armadanssancho.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.392002,
+   "lng": 2.157685
+  },
+  {
+   "id": "s-fincas-barosa",
+   "nombre": "Fincas Barosa",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Eixample",
+   "direccion": "Av. Diagonal 430, 08037",
+   "cp": "08037",
+   "emails": [
+    "info@fincasbarosa.com"
+   ],
+   "telefono": "93 215 37 00",
+   "web": "https://fincasbarosa.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Placeholder site — weaker",
+   "responsable": false,
+   "fuente": [
+    "https://fincasbarosa.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.397351,
+   "lng": 2.161908
+  },
+  {
+   "id": "s-finques-hereu",
+   "nombre": "Finques Hereu",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "L'Hospitalet",
+   "direccion": "L'Hospitalet: Santa Eulàlia 133, 08902",
+   "cp": "",
+   "emails": [
+    "info@finqueshereu.com"
+   ],
+   "telefono": "933 314 496",
+   "web": "https://www.finqueshereu.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Shows a collegiate number, no name",
+   "responsable": false,
+   "fuente": [
+    "https://www.finqueshereu.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.365522,
+   "lng": 2.128772
+  },
+  {
+   "id": "s-siagant",
+   "nombre": "Siagant",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "L'Hospitalet",
+   "direccion": "L'Hospitalet: Jacint Verdaguer 19-23, 08902",
+   "cp": "",
+   "emails": [
+    "siagant@siagant.com"
+   ],
+   "telefono": "93 298 18 21",
+   "web": "https://www.siagant.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Advisory firm with a property division",
+   "responsable": false,
+   "fuente": [
+    "https://www.siagant.com/administracion-de-fincas/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.365964,
+   "lng": 2.128529
+  },
+  {
+   "id": "s-fincas-hemel",
+   "nombre": "Fincas Hemel",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "L'Hospitalet",
+   "direccion": "L'Hospitalet: Trav. de Collblanc 12, 08904",
+   "cp": "",
+   "emails": [
+    "fincas@ahmlasesores.com"
+   ],
+   "telefono": "936 792 893",
+   "web": "https://fincashemel.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Community administration only",
+   "responsable": false,
+   "fuente": [
+    "https://fincashemel.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.374755,
+   "lng": 2.115709
+  },
+  {
+   "id": "s-b-r-finques-s-c-p",
+   "nombre": "B & R Finques S.C.P.",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Badalona",
+   "direccion": "Badalona: Providència 118, 08912",
+   "cp": "",
+   "emails": [
+    "brfinques@hotmail.com"
+   ],
+   "telefono": "933 899 075",
+   "web": "https://www.brfinques.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Communities as main service",
+   "responsable": false,
+   "fuente": [
+    "https://www.brfinques.com/que-oferim"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.443563,
+   "lng": 2.242344
+  },
+  {
+   "id": "s-fincas-betulo",
+   "nombre": "Fincas Bétulo",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Badalona",
+   "direccion": "Badalona: Joan Sebastià Bach 5, 08913",
+   "cp": "",
+   "emails": [
+    "gestiondecomunidades@fincasbetulo.com"
+   ],
+   "telefono": "93 399 19 53",
+   "web": "https://www.fincasbetulo.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Collegiate administrators — page title \"Fincas Jordán SL\"",
+   "responsable": false,
+   "fuente": [
+    "https://www.fincasbetulo.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.43781,
+   "lng": 2.223873
+  },
+  {
+   "id": "s-finques-bachs",
+   "nombre": "Finques Bachs",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Cugat",
+   "direccion": "Sant Cugat: Hospital 41, 08172",
+   "cp": "",
+   "emails": [
+    "info@finquesbachs.com"
+   ],
+   "telefono": "935 89 03 07",
+   "web": "https://www.finquesbachs.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Estates and communities",
+   "responsable": false,
+   "fuente": [
+    "https://www.finquesbachs.com/contacte/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.473546,
+   "lng": 2.08377
+  },
+  {
+   "id": "s-grup-sisquella",
+   "nombre": "Grup Sisquella",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Cerdanyola",
+   "direccion": "Cerdanyola (HQ): Av. Catalunya 24, 08290; Sant Cugat branch Av. Rius i Taulet 13",
+   "cp": "",
+   "emails": [
+    "info@grupsisquella.com"
+   ],
+   "telefono": "935 946 400",
+   "web": "https://grupsisquella.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Multi-service group, \"more than 80 professionals\"",
+   "responsable": false,
+   "fuente": [
+    "https://grupsisquella.com/ca/contact/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.492701,
+   "lng": 2.146665
+  },
+  {
+   "id": "s-barcelo-serveis-immobiliaris",
+   "nombre": "Barceló Serveis Immobiliaris",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Castelldefels",
+   "direccion": "Castelldefels: Ptge. Mercè Rodoreda 14-16; Cornellà: Rubió i Ors 201",
+   "cp": "",
+   "emails": [
+    "info@barcelofinques.com",
+    "comunitats@barcelofinques.com"
+   ],
+   "telefono": "936 360 984",
+   "web": "https://www.barcelofinques.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Covers Castelldefels and Cornellà — Vitaris Finques S.L.",
+   "responsable": false,
+   "fuente": [
+    "https://www.barcelofinques.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.282711,
+   "lng": 1.974233
+  },
+  {
+   "id": "s-flores-y-burgos",
+   "nombre": "Flores y Burgos",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Cornellà",
+   "direccion": "Cornellà: Llunetes 1 and Mossèn Jacint Verdaguer 20, 08940",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "| Not published",
+   "responsable": true,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.360878,
+   "lng": 2.081536
+  },
+  {
+   "id": "s-gramagestion",
+   "nombre": "Gramagestión",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Santa Coloma",
+   "direccion": "Santa Coloma de Gramenet: Av. Francesc Macià 42, 08921",
+   "cp": "",
+   "emails": [
+    "gramagestion@gmail.com"
+   ],
+   "telefono": "934 685 162",
+   "web": "https://gramagestion.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Run by an unnamed collegiate administrator-lawyer",
+   "responsable": false,
+   "fuente": [
+    "https://gramagestion.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.453273,
+   "lng": 2.204844
+  },
+  {
+   "id": "s-finques-lavignole",
+   "nombre": "Finques Lavignole",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "El Prat",
+   "direccion": "El Prat: Av. Verge de Montserrat 233, 08820",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "| Not published",
+   "responsable": true,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.330719,
+   "lng": 2.10606
+  },
+  {
+   "id": "s-preciado-servicios-inmobiliarios",
+   "nombre": "Preciado Servicios Inmobiliarios",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Esplugues",
+   "direccion": "Esplugues: Bruc 18, 08950",
+   "cp": "",
+   "emails": [
+    "info@preciado-servicios.com"
+   ],
+   "telefono": "93 371 62 90",
+   "web": "https://www.preciado-servicios.com",
+   "instagram": "",
+   "porQue": "Administra unas 500 comunidades (dato propio).",
+   "nota": "Claims 500+ communities, but a homepage counter shows \"40+\": treat with caution",
+   "responsable": true,
+   "fuente": [
+    "https://www.preciado-servicios.com/nuestro-equipo/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.371344,
+   "lng": 2.084155
+  },
+  {
+   "id": "s-gestio-inmobiliaria-llobregat",
+   "nombre": "Gestió Inmobiliaria Llobregat",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Esplugues",
+   "direccion": "Esplugues: Josep Miquel Quintana 42, 08950",
+   "cp": "",
+   "emails": [
+    "comercial@gillobregat.com"
+   ],
+   "telefono": "934 089 881",
+   "web": "https://gillobregat.com",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "\"Specialists in communities\"",
+   "responsable": false,
+   "fuente": [
+    "https://gillobregat.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.372544,
+   "lng": 2.085987
+  },
+  {
+   "id": "s-oficinalegal-advocats-i-administradors",
+   "nombre": "Oficinalegal advocats i administradors",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Viladecans",
+   "direccion": "Viladecans: Av. Segle XXI",
+   "cp": "",
+   "emails": [
+    "info@oficinalegal.es"
+   ],
+   "telefono": "936 589 200",
+   "web": "https://oficinalegal.es",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "Covers Viladecans, Sant Boi, Gavà, Castelldefels",
+   "responsable": false,
+   "fuente": [
+    "https://oficinalegal.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.320876,
+   "lng": 2.034592,
+   "aprox": true
+  },
+  {
+   "id": "s-finques-mejual",
+   "nombre": "Finques Mejual",
+   "tipo": "admin",
+   "segmento": "garajes",
+   "zona": "Sant Boi",
+   "direccion": "Sant Boi: Av. Torre de la Vila 33-35, 08830",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "",
+   "instagram": "",
+   "porQue": "Administrador de fincas: prepara presupuestos y propone proveedores a muchas comunidades.",
+   "nota": "| Not published",
+   "responsable": true,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.33398,
+   "lng": 2.035465
+  },
+  {
+   "id": "s-apce",
+   "nombre": "APCE",
+   "tipo": "gremio",
+   "segmento": "garajes",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "Av. Diagonal 472-476, 08006",
+   "cp": "08006",
+   "emails": [
+    "apce@apcecat.cat"
+   ],
+   "telefono": "93 237 49 67",
+   "web": "https://www.apcebcn.cat",
+   "instagram": "",
+   "porQue": "Entidad del sector: una sola gestión puede abrirte la puerta a muchos asociados.",
+   "nota": "Sponsorship gives \"direct access to more than a thousand\" developer members; no prices published — Associació de Promotors de Catalunya",
+   "responsable": true,
+   "fuente": [
+    "https://www.apcebcn.cat/",
+    "https://www.apcebcn.cat/patrocini"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.395888,
+   "lng": 2.155986
+  },
+  {
+   "id": "s-metrovacesa",
+   "nombre": "Metrovacesa",
+   "tipo": "promotor",
+   "segmento": "garajes",
+   "zona": "L'Hospitalet",
+   "direccion": "Delegación Cataluña y Baleares, Pl. d'Europa 9, planta 9 BC, 08908 L'Hospitalet",
+   "cp": "",
+   "emails": [
+    "info@metrovacesa.com",
+    "clientes@metrovacesa.com",
+    "infopromociones@metrovacesa.com"
+   ],
+   "telefono": "934 94 40 00",
+   "web": "https://metrovacesa.com",
+   "instagram": "",
+   "porQue": "Promotora o propietaria de edificios: vestíbulos, rampas y vallas de obra.",
+   "nota": "New-build communities with garages and lobbies",
+   "responsable": false,
+   "fuente": [
+    "https://metrovacesa.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.357048,
+   "lng": 2.127756
+  },
+  {
+   "id": "s-renta-corporacion",
+   "nombre": "Renta Corporación",
+   "tipo": "promotor",
+   "segmento": "garajes",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "Via Augusta 252-260, 5ª, 08017",
+   "cp": "08017",
+   "emails": [
+    "barcelona@rentacorporacion.com"
+   ],
+   "telefono": "+34 93 494 96 70",
+   "web": "https://www.rentacorporacion.com",
+   "instagram": "",
+   "porQue": "Promotora o propietaria de edificios: vestíbulos, rampas y vallas de obra.",
+   "nota": "Buys and refurbishes buildings in Barcelona",
+   "responsable": false,
+   "fuente": [
+    "https://www.rentacorporacion.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.397934,
+   "lng": 2.134454
+  },
+  {
+   "id": "s-aedas-homes",
+   "nombre": "Aedas Homes",
+   "tipo": "promotor",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@aedashomes.com"
+   ],
+   "telefono": "900 26 40 96",
+   "web": "https://www.aedashomes.com",
+   "instagram": "",
+   "porQue": "Promotora o propietaria de edificios: vestíbulos, rampas y vallas de obra.",
+   "nota": "Developments in Barcelona, Sabadell, Badalona; no Barcelona office on contact page",
+   "responsable": false,
+   "fuente": [
+    "https://www.aedashomes.com/contacto"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-via-celere",
+   "nombre": "Vía Célere",
+   "tipo": "promotor",
+   "segmento": "garajes",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@viacelere.es"
+   ],
+   "telefono": "900 10 20 80",
+   "web": "https://www.viacelere.com",
+   "instagram": "",
+   "porQue": "Promotora o propietaria de edificios: vestíbulos, rampas y vallas de obra.",
+   "nota": "HQ Madrid; no Catalonia office on contact page",
+   "responsable": false,
+   "fuente": [
+    "https://www.viacelere.com/contacto"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-grup-confiteria",
+   "nombre": "Grup Confiteria",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@grupconfiteria.com",
+    "comercial@grupconfiteria.com"
+   ],
+   "telefono": "",
+   "web": "https://grupconfiteria.com",
+   "instagram": "grupconfiteria",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Most active takeover-and-refit operator; restores historic interiors, so mural fit is limited to newer concepts; master franchisee of Brunch & Cake in Spain — 35 venues at 13 Nov 2026, incl. Paradiso, Bar Mundial, Font del Gat",
+   "responsable": true,
+   "fuente": [
+    "https://grupconfiteria.com/",
+    "https://www.alimarket.es/restauracion/noticia/434343/grup-confiteria-lleva-paradiso-a-valencia"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-brunch-cake",
+   "nombre": "Brunch & Cake",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://brunchandcake.com",
+   "instagram": "brunchandcake.esp",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Instagram-driven decor brand with seven Barcelona venues; route is via Grup Confiteria — Spain",
+   "responsable": false,
+   "fuente": [
+    "https://brunchandcake.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-grupo-tragaluz",
+   "nombre": "Grupo Tragaluz",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "prensa@grupotragaluz.com",
+    "comercial@grupotragaluz.com",
+    "compras@grupotragaluz.com"
+   ],
+   "telefono": "934 87 76 72",
+   "web": "https://grupotragaluz.com",
+   "instagram": "grupotragaluz",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "About 25 design-led Barcelona venues, including beach venues — contact page also lists the \"Lobos\" venues: Bar Lobo, The Green Spot, Pez Vela, Gallito, Camping Mar and others",
+   "responsable": false,
+   "fuente": [
+    "https://grupotragaluz.com/contacto/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-honest-greens",
+   "nombre": "Honest Greens",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "hello@honestgreens.com"
+   ],
+   "telefono": "+34 931 227 664",
+   "web": "https://honestgreens.com",
+   "instagram": "honestgreens",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Barcelona-born and still opening — 10 Barcelona restaurants",
+   "responsable": true,
+   "fuente": [
+    "https://honestgreens.com/es/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-an-grup",
+   "nombre": "AN Grup",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "ang@angrup.com"
+   ],
+   "telefono": "93 467 70 44",
+   "web": "https://angrup.com",
+   "instagram": "",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Large-format restaurants, frequent refits — Mussol, Tapa Tapa, Txapela, La Botiga and others",
+   "responsable": false,
+   "fuente": [
+    "https://www.angrup.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-grupo-andilana",
+   "nombre": "Grupo Andilana",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "+34 935 137 060",
+   "web": "https://andilana.com",
+   "instagram": "grupoandilana",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Volume restaurants in central Barcelona — La Fonda, La Rita, Balthazar and others",
+   "responsable": false,
+   "fuente": [
+    "https://andilana.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-sagardi-group",
+   "nombre": "Sagardi Group",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "reservas@gruposagardi.com"
+   ],
+   "telefono": "679 20 20 40",
+   "web": "https://sagardi.com",
+   "instagram": "sagardicocinerosvascos",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Established multi-venue group",
+   "responsable": true,
+   "fuente": [
+    "https://sagardi.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-costa-este",
+   "nombre": "Costa Este",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://grupocostaeste.com",
+   "instagram": "costaesteofficial",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Nightclubs and a beach club; higher risk of brand-graphic briefs — Opium, Bling Bling, Bastian Beach and others",
+   "responsable": false,
+   "fuente": [
+    "https://www.grupocostaeste.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-el-nacional",
+   "nombre": "El Nacional",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://elnacionalbcn.com",
+   "instagram": "elnacionalbcn",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Single large venue — food hall, Pg. de Gràcia 24 bis",
+   "responsable": false,
+   "fuente": [
+    "https://www.elnacionalbcn.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-federal-cafe",
+   "nombre": "Federal Café",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://federalcafe.es",
+   "instagram": "thefederalcafe",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Brunch and specialty coffee; franchise growth — Poblenou, Gòtic, Sant Antoni, Sitges",
+   "responsable": false,
+   "fuente": [
+    "https://www.federalcafe.es/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-garage-beer-co",
+   "nombre": "Garage Beer Co.",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://garagebeer.co",
+   "instagram": "garagebeerco",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Brewery and taproom segment — Poblenou, Universitat, Sant Andreu taproom",
+   "responsable": false,
+   "fuente": [
+    "https://garagebeer.co/pages/contact"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-vicio",
+   "nombre": "Vicio",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://vicio.com",
+   "instagram": "ganasdevicio",
+   "porQue": "Grupo de restauración con locales cuidados: interesa en aperturas y reformas.",
+   "nota": "Strong visual brand; risk of brand-graphics jobs",
+   "responsable": false,
+   "fuente": [
+    "https://vicio.com/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-casa-bonay",
+   "nombre": "Casa Bonay",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "Gran Via 700",
+   "cp": "",
+   "emails": [
+    "press@casabonay.com",
+    "events@casabonay.com"
+   ],
+   "telefono": "+34 93 545 80 70",
+   "web": "https://casabonay.com",
+   "instagram": "casabonay",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Creative-scene design hotel with an events programme",
+   "responsable": false,
+   "fuente": [
+    "https://www.casabonay.com/en/contact"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.393614,
+   "lng": 2.174277
+  },
+  {
+   "id": "s-the-hoxton",
+   "nombre": "The Hoxton",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "Poblenou, Av. Diagonal 205",
+   "cp": "",
+   "emails": [
+    "hello.poblenou@thehox.com"
+   ],
+   "telefono": "+34 932 71 72 22",
+   "web": "https://thehoxton.com/poblenou",
+   "instagram": "thehoxtonhotel",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Commissioned two hand-painted murals and local art at opening (2022)",
+   "responsable": false,
+   "fuente": [
+    "https://thehoxton.com/poblenou/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.403902,
+   "lng": 2.190257
+  },
+  {
+   "id": "s-sir-victor",
+   "nombre": "Sir Victor",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "C/ Rosselló 265",
+   "cp": "",
+   "emails": [
+    "hello@sirvictorhotel.com"
+   ],
+   "telefono": "+34 932 711 244",
+   "web": "https://sirhotels.com/en/victor",
+   "instagram": "sirhotels",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Positions itself as \"a cultural destination\"",
+   "responsable": false,
+   "fuente": [
+    "https://www.sirhotels.com/en/victor/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.396178,
+   "lng": 2.160917
+  },
+  {
+   "id": "s-vincci-bit",
+   "nombre": "Vincci Bit",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "C/ Josep Pla 69",
+   "cp": "",
+   "emails": [
+    "bit@vinccihoteles.com"
+   ],
+   "telefono": "+34 931 65 74 20",
+   "web": "https://vinccihoteles.com",
+   "instagram": "",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Existing hallway murals on every floor (refresh opportunity)",
+   "responsable": false,
+   "fuente": [
+    "https://www.vinccihoteles.com/en/hotels/barcelona/vincci-bit/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.565165,
+   "lng": 2.371542
+  },
+  {
+   "id": "s-generator-barcelona",
+   "nombre": "Generator Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "C/ Còrsega 373",
+   "cp": "",
+   "emails": [
+    "ask.barcelona@staygenerator.com"
+   ],
+   "telefono": "+34 932 200 377",
+   "web": "https://staygenerator.com/hostels/barcelona",
+   "instagram": "staygenerator",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Local street artists' work on walls (opening era)",
+   "responsable": false,
+   "fuente": [
+    "https://staygenerator.com/hostels/barcelona"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.399144,
+   "lng": 2.162598
+  },
+  {
+   "id": "s-toc-hostel-barcelona",
+   "nombre": "TOC Hostel Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "Gran Via 580",
+   "cp": "",
+   "emails": [
+    "bcn@tochostels.com"
+   ],
+   "telefono": "+34 934 534 425",
+   "web": "https://tochostels.com/barcelona",
+   "instagram": "tochostels",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Design hostel",
+   "responsable": false,
+   "fuente": [
+    "https://www.tochostels.com/barcelona/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.38463,
+   "lng": 2.162662
+  },
+  {
+   "id": "s-axel-hotels",
+   "nombre": "Axel Hotels",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "barcelona@axelhotels.com",
+    "twobarcelona@axelhotels.com"
+   ],
+   "telefono": "+34 933 232 570",
+   "web": "https://axelhotels.com",
+   "instagram": "",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Barcelona HQ decides for the chain — HQ Consell de Cent 263, entl. 1a; hotels at Aribau 33 and Calàbria 90-92",
+   "responsable": false,
+   "fuente": [
+    "https://www.axelhotels.com/en/contact"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-livensa-living",
+   "nombre": "Livensa Living",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://livensaliving.com",
+   "instagram": "",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "A mural per residence is the norm; Marina and Parallel (opened Sept 2026 ) are not on its urban-art page — Barcelona: Diagonal Alto, Marina, Parallel, Sants-Badal",
+   "responsable": false,
+   "fuente": [
+    "https://www.livensaliving.com/en/livensa-living/urban-art/",
+    "https://www.livensaliving.com/en/contact/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-st-christopher-s-inn-barcelona",
+   "nombre": "St Christopher's Inn Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "",
+   "direccion": "C/ Bergara 3",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://www.st-christophers.co.uk",
+   "instagram": "stchostels",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Backpacker hostel with bar",
+   "responsable": false,
+   "fuente": [
+    "https://www.st-christophers.co.uk/barcelona"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.386101,
+   "lng": 2.167697
+  },
+  {
+   "id": "s-gremi-d-hotels-de-barcelona",
+   "nombre": "Gremi d'Hotels de Barcelona",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "zona": "Ciutat Vella",
+   "direccion": "Via Laietana 47, 1r 2a, 08003",
+   "cp": "08003",
+   "emails": [
+    "ghb@barcelonahotels.org"
+   ],
+   "telefono": "+34 93 301 62 40",
+   "web": "https://barcelonahotels.org",
+   "instagram": "",
+   "porQue": "Hotel, hostel o residencia: compran murales en aperturas y renovaciones.",
+   "nota": "Reaches hotel directors; its public member list shows each hotel's published email and website",
+   "responsable": false,
+   "fuente": [
+    "https://barcelonahotels.org/contacte/",
+    "https://barcelonahotels.org/establiments-membres/"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.386843,
+   "lng": 2.17475
+  },
+  {
+   "id": "s-eix-poblenou",
+   "nombre": "Eix Poblenou",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Martí",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "secretaria@eixcomercialpoblenou.com"
+   ],
+   "telefono": "619 879 877",
+   "web": "https://eixcomercialpoblenou.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.398733,
+   "lng": 2.204357,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-gran-de-gracia",
+   "nombre": "Eix Gran de Gràcia",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Gràcia",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "eixgrandegracia@gmail.com"
+   ],
+   "telefono": "932 176 947",
+   "web": "https://eixgrandegracia.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.401099,
+   "lng": 2.153984,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sants-establiments-units",
+   "nombre": "Eix Sants Establiments Units",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sants-Montjuïc",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "carrerdesants@carrerdesants.cat"
+   ],
+   "telefono": "934 090 622",
+   "web": "https://carrerdesants.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.375576,
+   "lng": 2.127204,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-creu-coberta",
+   "nombre": "Eix Creu Coberta",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sants-Montjuïc",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@creucoberta.com"
+   ],
+   "telefono": "933 321 707",
+   "web": "https://creucoberta.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "Site mentions none — C/ Callao 9",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.375282,
+   "lng": 2.141699,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sagrada-familia",
+   "nombre": "Eix Sagrada Família",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Eixample",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixsagradafamilia.com"
+   ],
+   "telefono": "657 058 053",
+   "web": "https://eixsagradafamilia.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.402662,
+   "lng": 2.173166,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-poble-sec-i-parallel",
+   "nombre": "Eix Poble-sec i Paral·lel",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sants-Montjuïc",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@comerciantspoblesec.org"
+   ],
+   "telefono": "934 422 805",
+   "web": "https://comerciantspoblesec.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.373834,
+   "lng": 2.164086,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sant-marti",
+   "nombre": "Eix Sant Martí",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Martí",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@santmartieix.com"
+   ],
+   "telefono": "933 057 144",
+   "web": "https://santmartieix.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.423109,
+   "lng": 2.206312,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-maragall",
+   "nombre": "Eix Maragall",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Horta-Guinardó",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixmaragall.com"
+   ],
+   "telefono": "934 080 526",
+   "web": "https://eixmaragall.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.414024,
+   "lng": 2.181008,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-nou-barris",
+   "nombre": "Eix Nou Barris",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Nou Barris",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixnoubarris.com"
+   ],
+   "telefono": "606 20 43 55",
+   "web": "https://eixnoubarris.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.443847,
+   "lng": 2.178604,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sarria",
+   "nombre": "Eix Sarrià",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "acs@eixsarria.com"
+   ],
+   "telefono": "932 044 026",
+   "web": "https://eixsarria.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.400488,
+   "lng": 2.120894,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-nou-eixample",
+   "nombre": "Eix Nou Eixample",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Eixample",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@noueixample.cat"
+   ],
+   "telefono": "930 000 611",
+   "web": "https://noueixample.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-eix-encants-nous",
+   "nombre": "Eix Encants Nous",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Martí",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "encantsnous@encantsnous.com"
+   ],
+   "telefono": "932 451 055",
+   "web": "https://encantsnous.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.403815,
+   "lng": 2.178323,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-montserrat",
+   "nombre": "Eix Montserrat",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixmontserrat.com"
+   ],
+   "telefono": "",
+   "web": "https://eixmontserrat.com/cat/",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-eix-santa-caterina",
+   "nombre": "Eix Santa Caterina",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Ciutat Vella",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@asantacaterina.com"
+   ],
+   "telefono": "",
+   "web": "https://asantacaterina.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "None found",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.386136,
+   "lng": 2.178505,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-coreixample",
+   "nombre": "Eix Coreixample",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "coreixample@coreixample.com"
+   ],
+   "telefono": "934 871 243",
+   "web": "https://coreixample.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "Shutter-cleaning programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-eix-sant-andreu",
+   "nombre": "Eix Sant Andreu",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Andreu",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixsantandreu.com"
+   ],
+   "telefono": "933 462 370",
+   "web": "https://eixsantandreu.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme; 13 shutters on Rambla de l'Onze de Setembre (separate association)",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.443193,
+   "lng": 2.188389,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sant-antoni-comerc",
+   "nombre": "Eix Sant Antoni Comerç",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Eixample",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "sac@santantonibcn.com"
+   ],
+   "telefono": "934 248 010",
+   "web": "https://santantonibcn.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "22 shutters in 2024, run by \"Som Sant Antoni\" (check the relationship)",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.378625,
+   "lng": 2.162049,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-raval",
+   "nombre": "Eix Raval",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Ciutat Vella",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "gerencia@eixraval.com"
+   ],
+   "telefono": "933 018 267",
+   "web": "https://eixraval.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme; RavaleArt 2024",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.37867,
+   "lng": 2.169043,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sants-les-corts",
+   "nombre": "Eix Sants-Les Corts",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sants-Montjuïc",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "eix@eixsantslescorts.com"
+   ],
+   "telefono": "934 616 438",
+   "web": "https://eixsantslescorts.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-eix-clot",
+   "nombre": "Eix Clot",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Martí",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixclot.cat"
+   ],
+   "telefono": "686 144 810",
+   "web": "https://eixclot.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.40744,
+   "lng": 2.188719,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-fabra-virrei",
+   "nombre": "Eix Fabra Virrei",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sant Andreu",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@eixfabravirrei.cat"
+   ],
+   "telefono": "611 052 609",
+   "web": "https://eixfabravirrei.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.430367,
+   "lng": 2.171634,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-sant-gervasi",
+   "nombre": "Eix Sant Gervasi",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@barnavasi.com"
+   ],
+   "telefono": "932 176 179",
+   "web": "https://barnavasi.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme — Barnavasi",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-eix-cor-d-horta",
+   "nombre": "Eix Cor d'Horta",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Horta-Guinardó",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "ubcorhorta@gmail.com"
+   ],
+   "telefono": "623 560 032",
+   "web": "https://corhorta.com",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.430514,
+   "lng": 2.160952,
+   "aprox": true
+  },
+  {
+   "id": "s-eix-la-marina",
+   "nombre": "Eix La Marina",
+   "tipo": "eix",
+   "segmento": "comercio",
+   "zona": "Sants-Montjuïc",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "a.c.lamarina@gmail.com"
+   ],
+   "telefono": "93 421 23 86",
+   "web": "https://comerciantslamarina.cat",
+   "instagram": "",
+   "porQue": "Eje comercial: las persianas se contratan en lote a través de la asociación.",
+   "nota": "In the 2026 programme",
+   "responsable": false,
+   "fuente": [],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.349437,
+   "lng": 2.146926,
+   "aprox": true
+  },
+  {
+   "id": "s-difusor",
+   "nombre": "Difusor",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "emails": [
+    "info@difusor.org"
+   ],
+   "telefono": "(+34) 651 37 44 86",
+   "web": "https://difusor.org",
+   "instagram": "",
+   "porQue": "Productora o colectivo que pasa encargos de murales a artistas.",
+   "nota": "Offers \"artistic, educational and technical support\" to companies",
+   "responsable": true,
+   "fuente": [
+    "https://difusor.org/contacte/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-kartma",
+   "nombre": "Kartma",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "Sarrià-Sant Gervasi",
+   "direccion": "\"Wall Lab\", Via Augusta 35, 7th floor, 08006",
+   "cp": "08006",
+   "emails": [
+    "contact@kartma.es"
+   ],
+   "telefono": "+34 655 89 01 57",
+   "web": "https://kartma.es",
+   "instagram": "",
+   "porQue": "Productora o colectivo que pasa encargos de murales a artistas.",
+   "nota": "Hoarding mural for Meridia Capital in 22@; says it is \"looking for artists\" — Philarthropic",
+   "responsable": false,
+   "fuente": [
+    "https://kartma.es/en/contact",
+    "https://kartma.es/en/artist-submissions"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.397754,
+   "lng": 2.153756
+  },
+  {
+   "id": "s-montana-gallery-barcelona",
+   "nombre": "Montana Gallery Barcelona",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "Ciutat Vella",
+   "direccion": "C/ Comerç 6, 08003",
+   "cp": "08003",
+   "emails": [
+    "gallery@montanacolors.com"
+   ],
+   "telefono": "932 68 01 91",
+   "web": "https://www.montanagallerybarcelona.com",
+   "instagram": "",
+   "porQue": "Productora o colectivo que pasa encargos de murales a artistas.",
+   "nota": "Scene hub; exhibitions only, no commissioning service",
+   "responsable": true,
+   "fuente": [
+    "https://www.montanagallerybarcelona.com"
+   ],
+   "verificado": true,
+   "prioridad": 2,
+   "lat": 41.389355,
+   "lng": 2.181272
+  },
+  {
+   "id": "s-fundacion-contorno-urbano",
+   "nombre": "Fundación Contorno Urbano",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "L'Hospitalet",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://contornourbano.com",
+   "instagram": "",
+   "porQue": "Productora o colectivo que pasa encargos de murales a artistas.",
+   "nota": "Open-call wall programme in L'Hospitalet and Sant Feliu — L'Hospitalet",
+   "responsable": false,
+   "fuente": [
+    "https://contornourbano.com/contactes/"
+   ],
+   "verificado": true,
+   "prioridad": 2
+  },
+  {
+   "id": "s-kaligrafics",
+   "nombre": "Kaligrafics",
+   "tipo": "intermediario",
+   "segmento": "intermediarios",
+   "zona": "Sant Feliu",
+   "direccion": "",
+   "cp": "",
+   "emails": [],
+   "telefono": "",
+   "web": "https://www.brooklynstreetart.com",
+   "instagram": "",
+   "porQue": "Productora o colectivo que pasa encargos de murales a artistas.",
+   "nota": "Manages large walls in Baix Llobregat — Sant Feliu de Llobregat",
+   "responsable": false,
+   "fuente": [
+    "https://www.brooklynstreetart.com/tag/kaligrafics/"
+   ],
+   "verificado": false,
+   "prioridad": 2
+  }
+ ]
+}

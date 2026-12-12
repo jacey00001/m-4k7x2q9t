@@ -1,0 +1,48 @@
+# Publishes the app to GitHub Pages and, once a week, refreshes the list of opportunities.
+# One-time setup in the repository: Settings > Pages > Source: "GitHub Actions".
+name: Publicar y actualizar
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"   # every Monday, 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar oportunidades nuevas
+        if: github.event_name != 'push'
+        run: python3 tools/buscador.py
+
+      - name: Guardar los resultados en el repositorio
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "buscador-semanal"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/data/senales.json tools/buscador_estado.json
+          git diff --cached --quiet || git commit -m "Oportunidades de la semana"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: deploy
+        uses: actions/deploy-pages@v4

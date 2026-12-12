@@ -1,0 +1,530 @@
+{
+ "s-gremi-de-garatges-de-barcelona-i-provinc": {
+  "q": "Rambla de Catalunya 41, 08007 Barcelona, España",
+  "lat": 41.389914,
+  "lng": 2.164776,
+  "aprox": false
+ },
+ "s-cafbl": {
+  "q": "Carrer Mallorca 214, 08008 Barcelona, España",
+  "lat": 41.39101,
+  "lng": 2.158995,
+  "aprox": false
+ },
+ "s-grup-balsells": {
+  "q": "Cartagena 241, 08025 Barcelona, España",
+  "lat": 41.407848,
+  "lng": 2.178533,
+  "aprox": false
+ },
+ "s-marfin-gestion": {
+  "q": "Avinguda del Doctor Ramon Solanich 13, L'Hospitalet de Llobregat, España",
+  "lat": null,
+  "lng": null,
+  "aprox": false
+ },
+ "s-fincas-lloreda-s-l": {
+  "q": "Avinguda Salvador Espriu 19, 08917 Badalona, España",
+  "lat": 41.447949,
+  "lng": 2.233971,
+  "aprox": false
+ },
+ "s-finques-badalona": {
+  "q": "Laietània 17,  Badalona, España",
+  "lat": 41.453149,
+  "lng": 2.247813,
+  "aprox": false
+ },
+ "s-llunell-finques": {
+  "q": "Indústria 20, 08173 Sant Cugat del Vallès, España",
+  "lat": 41.474856,
+  "lng": 2.083233,
+  "aprox": false
+ },
+ "s-grup-solfinc": {
+  "q": "Sicília 253, 08025 Barcelona, España",
+  "lat": 41.403059,
+  "lng": 2.17135,
+  "aprox": false
+ },
+ "s-comunitats-bcn-s-c-c-l": {
+  "q": "Gran Via de les Corts Catalanes de les Corts Catalanes 911, 08018 Barcelona, España",
+  "lat": 41.406669,
+  "lng": 2.191596,
+  "aprox": false
+ },
+ "s-finques-feliu": {
+  "q": "Via Augusta 143, 08021 Barcelona, España",
+  "lat": 41.399412,
+  "lng": 2.144467,
+  "aprox": false
+ },
+ "s-cambra-de-la-propietat-urbana-de-barcelo": {
+  "q": "Via Laietana 22, 08003 Barcelona, España",
+  "lat": 41.384143,
+  "lng": 2.178657,
+  "aprox": false
+ },
+ "s-grup-nn-nn-wallery": {
+  "q": "Urgell 230, 08036 Barcelona, España",
+  "lat": 41.389532,
+  "lng": 2.149027,
+  "aprox": false
+ },
+ "s-rebobinart": {
+  "q": "Carrer Cardenal Tedeschini 69, 08027 Barcelona, España",
+  "lat": 41.426938,
+  "lng": 2.180278,
+  "aprox": false
+ },
+ "s-b-murals": {
+  "q": "Carrer Ferran Turné 1, 08027 Barcelona, España",
+  "lat": 41.424277,
+  "lng": 2.192916,
+  "aprox": false
+ },
+ "s-barcelona-creativity-design-foundation": {
+  "q": "Plaça de les Glòries Catalanes 37,  Barcelona, España",
+  "lat": 41.402572,
+  "lng": 2.188002,
+  "aprox": false
+ },
+ "s-barcelona-comerc": {
+  "q": "Carrer Ferlandina 25, 08001 Barcelona, España",
+  "lat": 41.382602,
+  "lng": 2.166465,
+  "aprox": false
+ },
+ "s-gremi-de-restauracio-de-barcelona": {
+  "q": "Gran Via de les Corts Catalanes 481, 08015 Barcelona, España",
+  "lat": 41.380359,
+  "lng": 2.155532,
+  "aprox": false
+ },
+ "s-yurbban-hospitality-group": {
+  "q": "Via Laietana 45, 08003 Barcelona, España",
+  "lat": 41.386782,
+  "lng": 2.174806,
+  "aprox": false
+ },
+ "s-almanac-barcelona": {
+  "q": "Gran Via de les Corts Catalanes 619,  Barcelona, España",
+  "lat": 41.390558,
+  "lng": 2.169263,
+  "aprox": false
+ },
+ "s-hotel-pulitzer-barcelona": {
+  "q": "Carrer Bergara 8,  Barcelona, España",
+  "lat": 41.386127,
+  "lng": 2.168353,
+  "aprox": false
+ },
+ "s-grupo-isabella-s": {
+  "q": "Carrer Muntaner 340, 08021 Barcelona, España",
+  "lat": 41.398224,
+  "lng": 2.14426,
+  "aprox": false
+ },
+ "s-forcadell": {
+  "q": "Plaça Universitat 3, 08007 Barcelona, España",
+  "lat": 41.385028,
+  "lng": 2.163559,
+  "aprox": false
+ },
+ "s-housfy-administracion-de-fincas": {
+  "q": "Passeig Valldaura 128,  Barcelona, España",
+  "lat": 41.439568,
+  "lng": 2.161265,
+  "aprox": false
+ },
+ "s-amat-immobiliaris": {
+  "q": "Via Augusta, Barcelona, España",
+  "lat": 41.401173,
+  "lng": 2.149517,
+  "aprox": true
+ },
+ "s-cleries-administracio-de-finques": {
+  "q": "Casp 118, 08013 Barcelona, España",
+  "lat": 41.398653,
+  "lng": 2.183086,
+  "aprox": false
+ },
+ "s-bourgeois-fincas": {
+  "q": "Roger de Llúria 151, 08037 Barcelona, España",
+  "lat": 41.398013,
+  "lng": 2.162206,
+  "aprox": false
+ },
+ "s-fincas-almendros": {
+  "q": "Avinguda Pau Casals 15, 08021 Barcelona, España",
+  "lat": 41.362313,
+  "lng": 1.98325,
+  "aprox": false
+ },
+ "s-gil-amargos": {
+  "q": "Comte d'Urgell 46, 08011 Barcelona, España",
+  "lat": 41.381201,
+  "lng": 2.160362,
+  "aprox": false
+ },
+ "s-finques-garvi": {
+  "q": "Travessera de les Corts 5, 08028 Barcelona, España",
+  "lat": 41.376055,
+  "lng": 2.118102,
+  "aprox": false
+ },
+ "s-finques-teixidor": {
+  "q": "Comte d'Urgell 100, 08011 Barcelona, España",
+  "lat": 41.541332,
+  "lng": 2.209236,
+  "aprox": false
+ },
+ "s-finques-campanya": {
+  "q": "Passeig de Fabra i Puig 88, 08030 Barcelona, España",
+  "lat": 41.430222,
+  "lng": 2.184485,
+  "aprox": false
+ },
+ "s-fincas-eva-servicios-inmobiliarios": {
+  "q": "Passeig de Sant Joan 32, 08010 Barcelona, España",
+  "lat": 41.393081,
+  "lng": 2.178356,
+  "aprox": false
+ },
+ "s-poligest": {
+  "q": "Selva de Mar 249, 08020 Barcelona, España",
+  "lat": 41.413941,
+  "lng": 2.202308,
+  "aprox": false
+ },
+ "s-j-j-finques": {
+  "q": "Via Augusta 90, 08006 Barcelona, España",
+  "lat": 41.400966,
+  "lng": 2.150418,
+  "aprox": false
+ },
+ "s-finques-diaz-associats": {
+  "q": "Comte d'Urgell 96, 08011 Barcelona, España",
+  "lat": 41.541463,
+  "lng": 2.209471,
+  "aprox": false
+ },
+ "s-gestor-vecinal": {
+  "q": "Rambla Brasil 53, 08028 Barcelona, España",
+  "lat": 41.378655,
+  "lng": 2.129025,
+  "aprox": false
+ },
+ "s-urbefinques-group": {
+  "q": "Passeig del Taulat 279, 08019 Barcelona, España",
+  "lat": 41.406066,
+  "lng": 2.213972,
+  "aprox": false
+ },
+ "s-armadans-sancho": {
+  "q": "Provença 201, 08008 Barcelona, España",
+  "lat": 41.392002,
+  "lng": 2.157685,
+  "aprox": false
+ },
+ "s-fincas-barosa": {
+  "q": "Avinguda Diagonal 430, 08037 Barcelona, España",
+  "lat": 41.397351,
+  "lng": 2.161908,
+  "aprox": false
+ },
+ "s-finques-hereu": {
+  "q": "Santa Eulàlia 133, 08902 L'Hospitalet de Llobregat, España",
+  "lat": 41.365522,
+  "lng": 2.128772,
+  "aprox": false
+ },
+ "s-siagant": {
+  "q": "Jacint Verdaguer 19, 08902 L'Hospitalet de Llobregat, España",
+  "lat": 41.365964,
+  "lng": 2.128529,
+  "aprox": false
+ },
+ "s-fincas-hemel": {
+  "q": "Travessera de Collblanc 12, 08904 L'Hospitalet de Llobregat, España",
+  "lat": 41.374755,
+  "lng": 2.115709,
+  "aprox": false
+ },
+ "s-b-r-finques-s-c-p": {
+  "q": "Providència 118, 08912 Badalona, España",
+  "lat": 41.443563,
+  "lng": 2.242344,
+  "aprox": false
+ },
+ "s-fincas-betulo": {
+  "q": "Joan Sebastià Bach 5, 08913 Badalona, España",
+  "lat": 41.43781,
+  "lng": 2.223873,
+  "aprox": false
+ },
+ "s-finques-bachs": {
+  "q": "Hospital 41, 08172 Sant Cugat del Vallès, España",
+  "lat": 41.473546,
+  "lng": 2.08377,
+  "aprox": false
+ },
+ "s-grup-sisquella": {
+  "q": "Avinguda Catalunya 24, 08290 Cerdanyola del Vallès, España",
+  "lat": 41.492701,
+  "lng": 2.146665,
+  "aprox": false
+ },
+ "s-barcelo-serveis-immobiliaris": {
+  "q": "Passatge Mercè Rodoreda 14,  Castelldefels, España",
+  "lat": 41.282711,
+  "lng": 1.974233,
+  "aprox": false
+ },
+ "s-flores-y-burgos": {
+  "q": "Llunetes 1, 08940 Cornellà de Llobregat, España",
+  "lat": 41.360878,
+  "lng": 2.081536,
+  "aprox": false
+ },
+ "s-gramagestion": {
+  "q": "Avinguda Francesc Macià 42, 08921 Santa Coloma de Gramenet, España",
+  "lat": 41.453273,
+  "lng": 2.204844,
+  "aprox": false
+ },
+ "s-finques-lavignole": {
+  "q": "Avinguda Verge de Montserrat 233, 08820 El Prat de Llobregat, España",
+  "lat": 41.330719,
+  "lng": 2.10606,
+  "aprox": false
+ },
+ "s-preciado-servicios-inmobiliarios": {
+  "q": "Bruc 18, 08950 Esplugues de Llobregat, España",
+  "lat": 41.371344,
+  "lng": 2.084155,
+  "aprox": false
+ },
+ "s-gestio-inmobiliaria-llobregat": {
+  "q": "Josep Miquel Quintana 42, 08950 Esplugues de Llobregat, España",
+  "lat": 41.372544,
+  "lng": 2.085987,
+  "aprox": false
+ },
+ "s-oficinalegal-advocats-i-administradors": {
+  "q": "Avinguda Segle XXI, Viladecans, España",
+  "lat": 41.320876,
+  "lng": 2.034592,
+  "aprox": true
+ },
+ "s-finques-mejual": {
+  "q": "Avinguda de la Torre de la Vila 33, Sant Boi de Llobregat, España",
+  "lat": 41.33398,
+  "lng": 2.035465,
+  "aprox": false
+ },
+ "s-apce": {
+  "q": "Avinguda Diagonal 472, 08006 Barcelona, España",
+  "lat": 41.395888,
+  "lng": 2.155986,
+  "aprox": false
+ },
+ "s-b-sm": {
+  "q": "Calàbria 66, 08015 Barcelona, España",
+  "lat": 41.378355,
+  "lng": 2.157014,
+  "aprox": false
+ },
+ "s-interparking-hispania-sa": {
+  "q": "Avinguda Parc Logístic 22, 08040 Barcelona, España",
+  "lat": 41.338322,
+  "lng": 2.128226,
+  "aprox": false
+ },
+ "s-metrovacesa": {
+  "q": "Plaça d'Europa 9, 08908 L'Hospitalet de Llobregat, España",
+  "lat": 41.357048,
+  "lng": 2.127756,
+  "aprox": false
+ },
+ "s-renta-corporacion": {
+  "q": "Via Augusta 252, 08017 Barcelona, España",
+  "lat": 41.397934,
+  "lng": 2.134454,
+  "aprox": false
+ },
+ "s-casa-bonay": {
+  "q": "Gran Via de les Corts Catalanes 700,  Barcelona, España",
+  "lat": 41.393614,
+  "lng": 2.174277,
+  "aprox": false
+ },
+ "s-the-hoxton": {
+  "q": "Avinguda Diagonal 205,  Barcelona, España",
+  "lat": 41.403902,
+  "lng": 2.190257,
+  "aprox": false
+ },
+ "s-sir-victor": {
+  "q": "Carrer Rosselló 265,  Barcelona, España",
+  "lat": 41.396178,
+  "lng": 2.160917,
+  "aprox": false
+ },
+ "s-vincci-bit": {
+  "q": "Carrer Josep Pla 69,  Barcelona, España",
+  "lat": 41.565165,
+  "lng": 2.371542,
+  "aprox": false
+ },
+ "s-generator-barcelona": {
+  "q": "Carrer Còrsega 373,  Barcelona, España",
+  "lat": 41.399144,
+  "lng": 2.162598,
+  "aprox": false
+ },
+ "s-toc-hostel-barcelona": {
+  "q": "Gran Via de les Corts Catalanes 580,  Barcelona, España",
+  "lat": 41.38463,
+  "lng": 2.162662,
+  "aprox": false
+ },
+ "s-st-christopher-s-inn-barcelona": {
+  "q": "Carrer Bergara 3,  Barcelona, España",
+  "lat": 41.386101,
+  "lng": 2.167697,
+  "aprox": false
+ },
+ "s-gremi-d-hotels-de-barcelona": {
+  "q": "Via Laietana 47, 08003 Barcelona, España",
+  "lat": 41.386843,
+  "lng": 2.17475,
+  "aprox": false
+ },
+ "s-eix-poblenou": {
+  "q": "Rambla del Poblenou, Barcelona, España",
+  "lat": 41.398733,
+  "lng": 2.204357,
+  "aprox": true
+ },
+ "s-eix-gran-de-gracia": {
+  "q": "Carrer Gran de Gràcia, Barcelona, España",
+  "lat": 41.401099,
+  "lng": 2.153984,
+  "aprox": true
+ },
+ "s-eix-sants-establiments-units": {
+  "q": "Carrer de Sants, Barcelona, España",
+  "lat": 41.375576,
+  "lng": 2.127204,
+  "aprox": true
+ },
+ "s-eix-creu-coberta": {
+  "q": "Carrer de la Creu Coberta, Barcelona, España",
+  "lat": 41.375282,
+  "lng": 2.141699,
+  "aprox": true
+ },
+ "s-eix-sagrada-familia": {
+  "q": "Plaça de la Sagrada Família, Barcelona, España",
+  "lat": 41.402662,
+  "lng": 2.173166,
+  "aprox": true
+ },
+ "s-eix-poble-sec-i-parallel": {
+  "q": "Carrer de Blai, Barcelona, España",
+  "lat": 41.373834,
+  "lng": 2.164086,
+  "aprox": true
+ },
+ "s-eix-sant-marti": {
+  "q": "Rambla de Guipúscoa, Barcelona, España",
+  "lat": 41.423109,
+  "lng": 2.206312,
+  "aprox": true
+ },
+ "s-eix-maragall": {
+  "q": "Passeig de Maragall, Barcelona, España",
+  "lat": 41.414024,
+  "lng": 2.181008,
+  "aprox": true
+ },
+ "s-eix-nou-barris": {
+  "q": "Via Júlia, Barcelona, España",
+  "lat": 41.443847,
+  "lng": 2.178604,
+  "aprox": true
+ },
+ "s-eix-sarria": {
+  "q": "Carrer Major de Sarrià, Barcelona, España",
+  "lat": 41.400488,
+  "lng": 2.120894,
+  "aprox": true
+ },
+ "s-eix-encants-nous": {
+  "q": "Carrer de València 478, Barcelona, España",
+  "lat": 41.403815,
+  "lng": 2.178323,
+  "aprox": true
+ },
+ "s-eix-santa-caterina": {
+  "q": "Mercat de Santa Caterina, Barcelona, España",
+  "lat": 41.386136,
+  "lng": 2.178505,
+  "aprox": true
+ },
+ "s-eix-sant-andreu": {
+  "q": "Carrer Gran de Sant Andreu, Barcelona, España",
+  "lat": 41.443193,
+  "lng": 2.188389,
+  "aprox": true
+ },
+ "s-eix-sant-antoni-comerc": {
+  "q": "Mercat de Sant Antoni, Barcelona, España",
+  "lat": 41.378625,
+  "lng": 2.162049,
+  "aprox": true
+ },
+ "s-eix-raval": {
+  "q": "Rambla del Raval, Barcelona, España",
+  "lat": 41.37867,
+  "lng": 2.169043,
+  "aprox": true
+ },
+ "s-eix-clot": {
+  "q": "Mercat del Clot, Barcelona, España",
+  "lat": 41.40744,
+  "lng": 2.188719,
+  "aprox": true
+ },
+ "s-eix-fabra-virrei": {
+  "q": "Passeig de Fabra i Puig, Barcelona, España",
+  "lat": 41.430367,
+  "lng": 2.171634,
+  "aprox": true
+ },
+ "s-eix-cor-d-horta": {
+  "q": "Plaça d'Eivissa, Barcelona, España",
+  "lat": 41.430514,
+  "lng": 2.160952,
+  "aprox": true
+ },
+ "s-eix-la-marina": {
+  "q": "Passeig de la Zona Franca, Barcelona, España",
+  "lat": 41.349437,
+  "lng": 2.146926,
+  "aprox": true
+ },
+ "s-kartma": {
+  "q": "Via Augusta 35, 08006 Barcelona, España",
+  "lat": 41.397754,
+  "lng": 2.153756,
+  "aprox": false
+ },
+ "s-montana-gallery-barcelona": {
+  "q": "Carrer Comerç 6, 08003 Barcelona, España",
+  "lat": 41.389355,
+  "lng": 2.181272,
+  "aprox": false
+ }
+}

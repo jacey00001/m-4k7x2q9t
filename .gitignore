@@ -1,0 +1,7 @@
+# Research material stays off the public repository: it names individual contacts.
+reports/
+research_notes/
+design/
+.claude/
+__pycache__/
+*.pyc
