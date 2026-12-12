@@ -33,7 +33,7 @@
    "tipo": "gremio",
    "segmento": "garajes",
    "zona": "Eixample",
-   "direccion": "C/ Mallorca 214, local, 08008; public hours 8:30–14:00",
+   "direccion": "C/ Mallorca 214, local, 08008; horario al público 8:30–14:00",
    "cp": "08008",
    "emails": [
     "rp@cafbl.cat",
@@ -260,7 +260,7 @@
    "tipo": "admin",
    "segmento": "garajes",
    "zona": "Sarrià-Sant Gervasi",
-   "direccion": "administration office Via Augusta 143, 3º, 08021; offices in Les Corts, Sant Cugat, Badalona, Cornellà, Sant Joan Despí, Sant Just, Cerdanyola, Rubí, Terrassa",
+   "direccion": "oficina de administración Via Augusta 143, 3º, 08021; oficinas en Les Corts, Sant Cugat, Badalona, Cornellà, Sant Joan Despí, Sant Just, Cerdanyola, Rubí, Terrassa",
    "cp": "08021",
    "emails": [],
    "telefono": "93 200 59 79",
@@ -661,7 +661,7 @@
    "tipo": "restaurante",
    "segmento": "hosteleria",
    "zona": "Sarrià-Sant Gervasi",
-   "direccion": "office C/ Muntaner 340, 2-1, 08021",
+   "direccion": "oficina C/ Muntaner 340, 2-1, 08021",
    "cp": "08021",
    "emails": [
     "hello@grupoisabellas.com",
@@ -926,7 +926,7 @@
    "tipo": "admin",
    "segmento": "garajes",
    "zona": "Eixample",
-   "direccion": "Pl. Universitat 3, 08007 (HQ); Muntaner 500; Gavà, Mollet, Sabadell, Terrassa, Granollers",
+   "direccion": "Pl. Universitat 3, 08007 (sede); Muntaner 500; Gavà, Mollet, Sabadell, Terrassa, Granollers",
    "cp": "08007",
    "emails": [
     "info@forcadell.com",
@@ -977,7 +977,7 @@
    "tipo": "admin",
    "segmento": "garajes",
    "zona": "",
-   "direccion": "Via Augusta (HQ), Balmes; Sant Cugat; Sant Just Desvern",
+   "direccion": "Via Augusta (sede), Balmes; Sant Cugat; Sant Just Desvern",
    "cp": "",
    "emails": [
     "info@amatimmo.cat"
@@ -1526,7 +1526,7 @@
    "tipo": "admin",
    "segmento": "garajes",
    "zona": "Cerdanyola",
-   "direccion": "Cerdanyola (HQ): Av. Catalunya 24, 08290; Sant Cugat branch Av. Rius i Taulet 13",
+   "direccion": "Cerdanyola (sede): Av. Catalunya 24, 08290; sucursal de Sant Cugat Av. Rius i Taulet 13",
    "cp": "",
    "emails": [
     "info@grupsisquella.com"
@@ -1577,7 +1577,7 @@
    "tipo": "admin",
    "segmento": "garajes",
    "zona": "Cornellà",
-   "direccion": "Cornellà: Llunetes 1 and Mossèn Jacint Verdaguer 20, 08940",
+   "direccion": "Cornellà: Llunetes 1 y Mossèn Jacint Verdaguer 20, 08940",
    "cp": "",
    "emails": [],
    "telefono": "",
@@ -2961,7 +2961,7 @@
    "tipo": "intermediario",
    "segmento": "intermediarios",
    "zona": "Sarrià-Sant Gervasi",
-   "direccion": "\"Wall Lab\", Via Augusta 35, 7th floor, 08006",
+   "direccion": "\"Wall Lab\", Via Augusta 35, 7.ª planta, 08006",
    "cp": "08006",
    "emails": [
     "contact@kartma.es"

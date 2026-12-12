@@ -146,8 +146,18 @@ const porPuntos = (a, b) => puntua(b).pts - puntua(a).pts || (a.orden ?? 9999) -
 
 // ---------- piezas de interfaz ----------
 function aviso(t) { const a = $('#aviso'); a.textContent = t; a.hidden = false; clearTimeout(aviso._t); aviso._t = setTimeout(() => (a.hidden = true), 2600); }
-function hoja(html) { const h = $('#hoja'); h.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; h.hidden = false; const i = $('input,textarea,select', h); if (i) i.focus(); }
-function cierraHoja() { $('#hoja').hidden = true; $('#hoja').innerHTML = ''; }
+function hoja(html) { const h = $('#hoja'); if (h.hidden) hoja.y = window.scrollY; h.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; h.hidden = false; ajustaHoja(); const i = $('input,textarea,select', h); if (i && i.tagName !== 'SELECT') i.focus(); }
+// Con el teclado abierto iOS no encoge la ventana: la hoja se ciñe a la parte que se ve, encima del teclado.
+function ajustaHoja() {
+  const v = window.visualViewport, h = $('#hoja'), a = document.activeElement;
+  if (v) { h.style.top = v.offsetTop + 'px'; h.style.height = v.height + 'px'; }
+  if (!h.hidden && h.contains(a)) a.scrollIntoView({ block: 'nearest' });  // el campo en el que escribe, siempre a la vista
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', ajustaHoja); visualViewport.addEventListener('scroll', ajustaHoja); }
+// Con una hoja abierta, la página de detrás no se mueve: solo se desplaza la hoja, y solo si no cabe.
+$('#hoja').addEventListener('touchmove', (ev) => { const d = $('#hoja > div'); if (!d || !d.contains(ev.target) || d.scrollHeight <= d.clientHeight) ev.preventDefault(); }, { passive: false });
+// iOS mueve la página de detrás al abrir el teclado: al cerrar la hoja vuelve a donde estaba.
+function cierraHoja() { if (!$('#hoja').hidden) window.scrollTo(0, hoja.y); $('#hoja').hidden = true; $('#hoja').innerHTML = ''; }
 function confirma(titulo, texto, boton, alAceptar) {
   hoja(`<h3>${esc(titulo)}</h3><p>${esc(texto)}</p><button class="bt pri" data-a="ok">${esc(boton)}</button><button class="bt sec" data-a="cerrar">Cancelar</button>`);
   hoja._ok = alAceptar;
@@ -269,7 +279,7 @@ V.lead = (id) => {
     bloque = `<div class="nota ${l.etapa === 'ganado' ? 'verde' : 'gris'}">${l.etapa === 'ganado' ? 'Encargo ganado.' : 'Dado por perdido.'}</div>
       <button class="bt sec" data-a="etapa" data-e="esperando">Volver a seguimiento</button>`;
   } else if (abierto) {
-    bloque += `<h2>Te han contestado</h2><p class="peq">El ${esc(fecha(l.solicitud.f))} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>${fechaProx('Próximo paso')}`;
+    bloque += `<h2>${l.etapa === 'propuesta' ? 'Propuesta enviada' : 'Te han contestado'}</h2><p class="peq">El ${esc(fecha(l.solicitud.f))} por ${esc(l.solicitud.canal)}: ${esc(l.solicitud.nota)}</p>${fechaProx('Próximo paso')}`;
     if (l.etapa === 'solicitud') bloque += `<button class="bt pri" data-a="etapa" data-e="propuesta" style="margin-top:12px">He enviado la propuesta</button>`;
     bloque += `<div class="fila" style="margin-top:8px"><button class="bt sec" data-a="etapa" data-e="ganado">Ganado</button><button class="bt sec" data-a="etapa" data-e="perdido">Perdido</button></div>`;
   } else {
@@ -311,7 +321,7 @@ V.lead = (id) => {
     </dl></div>
     <div class="chips atajos">
       ${l.lat ? `<a class="chip" href="${esc(calle360(l))}" target="_blank" rel="noopener">Ver la calle</a>` : ''}
-      ${l.instagram ? `<a class="chip" href="${igUrl(l)}" target="_blank" rel="noopener" data-a="espera" data-id="${esc(l.id)}" data-canal="Instagram">Instagram</a>`
+      ${bloq ? '' : l.instagram ? `<a class="chip" href="${igUrl(l)}" target="_blank" rel="noopener" data-a="espera" data-id="${esc(l.id)}" data-canal="Instagram">Instagram</a>`
         : `<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona instagram')}" target="_blank" rel="noopener">Buscar Instagram</a>`}
       <a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar web</a>
     </div>
@@ -319,7 +329,7 @@ V.lead = (id) => {
     <h2>Notas</h2>
     <textarea id="notas" placeholder="Horario, con quién hablaste, ideas para el mural">${esc(l.notas)}</textarea>
     <details${l.personas.length ? ' open' : ''}><summary>Personas (${l.personas.length})</summary>
-    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${esc(fecha(p.f))}</span> <a href="#" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
+    ${l.personas.length ? `<div class="caja"><ul class="log">${l.personas.map((p, i) => `<li><b>${esc(p.nombre)}</b>${p.cargo ? ' · ' + esc(p.cargo) : ''}<br>${esc(p.contacto || '')}<br><span class="peq">Dato de: ${esc(p.origen)} · ${esc(fecha(p.f))}</span> <a href="#" class="toque" data-a="quita-persona" data-i="${i}">Quitar</a></li>`).join('')}</ul></div>` : ''}
     ${!bloq && l.responsable && !l.personas.length ? `<p class="peq">Su web publica quién es la persona responsable. Mírala en la fuente y añádela aquí cuando hables con ella.</p>` : ''}
     ${bloq ? '' : `<button class="bt sec" data-a="persona">Añadir una persona</button>`}</details>
     <details><summary>Historial (${l.log.length})</summary><div class="caja">${l.log.length ? `<ul class="log">${l.log.map((x) => `<li>${esc(fecha(x.f))} · ${esc(x.t)}${x.n ? '<br><span class="peq">' + esc(x.n) + '</span>' : ''}</li>`).join('')}</ul>` : '<span class="peq">Todavía no has hecho nada con este contacto.</span>'}</div></details>
@@ -329,7 +339,7 @@ V.lead = (id) => {
         : !l.propio && !bloq ? `<p class="peq">Datos publicados por la propia organización, leídos el ${esc(fecha(SEMILLA_FECHA))}. Compruébalos en su web antes de usarlos.
         ${(l.fuente || []).map((u, i) => ` <a href="${esc(u)}" target="_blank" rel="noopener">Fuente ${i + 1}</a>`).join('')}</p>` : ''}
       ${l.nota && l.origen ? `<p class="peq">${esc(l.nota)}</p>` : ''}
-      ${bloq ? '' : `<p class="peq"><a href="#" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>
+      ${bloq ? '' : `<p class="peq"><a href="#" class="toque" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>
       ${l.etapa === 'nuevo' ? `<button class="bt sec" data-a="descarta">${l.descartado ? 'Volver a mostrar en sugerencias' : 'No me interesa (quitar de sugerencias)'}</button>` : ''}
       <button class="bt peligro" data-a="nocontactar">Me han pedido que no les contacte</button>`}
       ${l.propio ? `<button class="bt peligro" data-a="elimina">Eliminar este contacto</button>` : ''}
@@ -357,7 +367,9 @@ function preparaCalendario(l) {
   if (preparaCalendario.listo === clave) return Promise.resolve();
   preparaCalendario.listo = null; preparaCalendario.pide = clave;
   const r = new Response(textoCalendario(l), { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } });
-  return caches.open('murales-cal').then((c) => c.put('seguimiento.ics', r)).then(() => { if (preparaCalendario.pide === clave) preparaCalendario.listo = clave; }, () => {});
+  // Solo se da por listo si el service worker lo sirve de verdad: uno antiguo (recién actualizada la app) o ausente daría «no encontrado».
+  return caches.open('murales-cal').then((c) => c.put('seguimiento.ics', r)).then(() => fetch('seguimiento.ics?prueba'))
+    .then((p) => { if (preparaCalendario.pide === clave && p.ok && (p.headers.get('Content-Type') || '').includes('text/calendar')) preparaCalendario.listo = clave; }, () => {});
 }
 
 // ================= 4. ruta de visitas en Google Maps =================
@@ -396,7 +408,14 @@ function preguntaPendiente() {
     ${p.canal === 'Llamada' ? `<button class="bt sec" data-a="pend-nada" data-id="${esc(l.id)}">No contestaron</button>` : ''}
     <button class="bt sec" data-a="cerrar">No</button>`);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(preguntaPendiente, 500); });
+// Solo se pregunta si de verdad salió de la app (llamada, correo, WhatsApp): si sigue en ella y cambia de pantalla, se olvida.
+const pendiente = () => { try { return JSON.parse(localStorage.getItem('pendiente') || 'null'); } catch (e) { return null; } };
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return setTimeout(preguntaPendiente, 500);
+  const p = pendiente();
+  if (p && !p.fuera) try { localStorage.setItem('pendiente', JSON.stringify({ ...p, fuera: true })); } catch (e) { /* sin almacenamiento */ }
+});
+window.addEventListener('hashchange', () => { const p = pendiente(); if (p && !p.fuera) localStorage.removeItem('pendiente'); });
 window.addEventListener('focus', () => setTimeout(preguntaPendiente, 500));
 window.addEventListener('pageshow', () => setTimeout(preguntaPendiente, 800));
 
@@ -413,7 +432,7 @@ V.calle = () => {
     <button class="bt sec" data-a="ubicacion" type="button">📍 Usar mi ubicación</button>
     <label for="dir">Dirección</label><input id="dir" type="text" value="${esc(FORM.dir || '')}" placeholder="Calle y número" autocomplete="off">
     <label for="nom">Nombre (opcional)</label><input id="nom" type="text" value="${esc(FORM.nom || '')}" placeholder="Garaje de la finca, Bar La Plaça" autocomplete="off">
-    <label for="tel">Teléfono o WhatsApp del cartel (opcional)</label><input id="tel" type="tel" value="${esc(FORM.tel || '')}" placeholder="600 000 000" autocomplete="off">
+    <label for="tel">Teléfono o WhatsApp del cartel (opcional)</label><input id="tel" type="tel" value="${esc(FORM.tel || '')}" placeholder="600 000 000" autocomplete="off" inputmode="tel">
     <label>Qué es</label>${chips('tipo', { comunidad: 'Garaje de comunidad', parking: 'Aparcamiento privado', restaurante: 'Restaurante o bar', hotel: 'Hotel', tienda: 'Tienda', particular: 'Casa particular', otro: 'Otro' }, FORM.tipo)}
     <label>Superficie</label>${chips('superficie', SUPERFICIES, FORM.superficie)}
     <label>Tamaño aproximado</label>${chips('tam', TAMS, FORM.tam)}
@@ -434,7 +453,7 @@ const COLOR_PIN = (l) => (bloqueado(l) || l.etapa === 'perdido' ? '#b5b5b5' : ['
 
 function listaHTML() {
   const q = norm(FILTRO.q), base = todos().filter(enSeg);
-  const ls = base.filter((l) => (!FILTRO.etapa || l.etapa === FILTRO.etapa) && (!q || norm(l.nombre + ' ' + (l.zona || '') + ' ' + (TIPOS[l.tipo] || '')).includes(q))).sort(porPuntos);
+  const ls = base.filter((l) => (!FILTRO.etapa || l.etapa === FILTRO.etapa) && (!q || norm([l.nombre, l.zona, TIPOS[l.tipo], SEGS[l.segmento] || 'Otros', l.segmento].join(' ')).includes(q))).sort(porPuntos);
   const cuenta = {}; base.forEach((l) => (cuenta[l.etapa] = (cuenta[l.etapa] || 0) + 1));
   return `<input id="q" type="search" placeholder="Buscar por nombre, zona o tipo" value="${esc(FILTRO.q)}" autocomplete="off">
     <div class="chips" style="margin-top:10px"><button class="chip${!FILTRO.etapa ? ' on' : ''}" data-a="filtro" data-v="">Todas las etapas</button>
@@ -449,7 +468,7 @@ V.mapa = () => {
     <span style="flex:1"></span>${Object.entries(SEGS).map(([k, t]) => `<button class="chip${MF.seg === k ? ' on' : ''}" data-a="chip" data-g="mf-seg" data-v="${k}">${t}</button>`).join('')}</div>
     ${MF.vista === 'lista' ? listaHTML() : `<div id="mapa"></div>
       <div class="fila" style="margin-top:8px"><button class="bt sec" data-a="cerca">📍 Cerca de mí</button></div>
-      <p class="peq"><span class="pt" style="background:#3554d1"></span>Garajes <span class="pt" style="background:#e2581f"></span>Hostelería <span class="pt" style="background:#555"></span>Otros <span class="pt" style="background:#dba50f"></span>En seguimiento <span class="pt" style="background:#17a398"></span>Han contestado</p>
+      <p class="peq"><span class="ley"><span class="pt" style="background:#3554d1"></span>Garajes</span> <span class="ley"><span class="pt" style="background:#e2581f"></span>Hostelería</span> <span class="ley"><span class="pt" style="background:#555"></span>Otros</span> <span class="ley"><span class="pt" style="background:#dba50f"></span>En seguimiento</span> <span class="ley"><span class="pt" style="background:#17a398"></span>Han contestado</span></p>
       <p class="peq">${con} en el mapa. ${ls.length - con ? `Otras ${ls.length - con} no publican dirección: están en la <a href="#" data-a="chip" data-g="mf-vista" data-v="lista">lista</a>.` : ''}</p>`}`;
 };
 V.lista = () => { MF.vista = 'lista'; return V.mapa(); };
@@ -481,12 +500,12 @@ async function pintaMapa() {
   MAPA = L.map(el).setView(MF.centro || [41.395, 2.165], MF.zoom || 12);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(MAPA);
   MAPA.on('moveend', () => { const c = MAPA.getCenter(); MF.centro = [c.lat, c.lng]; MF.zoom = MAPA.getZoom(); });
-  MAPA.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#e8c24a', fillOpacity: 1 }).addTo(MAPA).bindPopup('Estás aquí'));
+  MAPA.on('locationfound', (e) => L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(MAPA).bindPopup('Estás aquí'));
   MAPA.on('locationerror', () => aviso('No se pudo obtener tu ubicación'));
   // Los garajes del buscador van en pequeño y debajo, para que no tapen a los contactos con datos. Los favoritos llevan borde dorado.
   for (const k in PINES) delete PINES[k];
   for (const l of todos().filter((x) => x.lat && enSeg(x)).sort((a, b) => pinMenor(b) - pinMenor(a) || !!a.fav - !!b.fav))
-    PINES[l.id] = L.circleMarker([l.lat, l.lng], estiloPin(l)).addTo(MAPA).bindPopup(() => globo(lead(l.id) || l), { maxWidth: 260 });
+    PINES[l.id] = L.circleMarker([l.lat, l.lng], estiloPin(l)).addTo(MAPA).bindPopup(() => globo(lead(l.id) || l), { maxWidth: 260, autoPanPaddingTopLeft: [56, 10] });
 }
 
 V.murales = () => `<a class="atras" href="#/mas">← Volver</a><h1>Mis murales</h1>
@@ -494,7 +513,7 @@ V.murales = () => `<a class="atras" href="#/mas">← Volver</a><h1>Mis murales</
   ${E.murales.map((m) => `<div class="caja">${m.fotoId && fotos[m.fotoId] ? `<img class="foto" src="${esc(fotos[m.fotoId])}" alt="">` : ''}<b>${esc(m.titulo)}</b><br><span class="peq">${esc(m.direccion || '')}${m.cliente ? ' · ' + esc(m.cliente) : ''}</span>
     ${m.testimonio ? `<p style="margin-top:6px">«${esc(m.testimonio)}»</p>` : `<p class="peq" style="margin-top:6px">Sin opinión del cliente. <a href="#/plantilla/testimonio">Pídesela</a>.</p>`}
     ${m.admin ? `<div class="nota verde" style="margin:6px 0">Pídele a ${esc(m.admin)} que te presente en otras fincas que administra.</div>` : ''}
-    <a href="#" data-a="quita-mural" data-id="${esc(m.id)}" class="peq">Quitar</a></div>`).join('') || '<div class="vacio">Aún no has añadido ningún mural.</div>'}
+    <a href="#" data-a="quita-mural" data-id="${esc(m.id)}" class="peq toque">Quitar</a></div>`).join('') || '<div class="vacio">Aún no has añadido ningún mural.</div>'}
   <a class="bt pri" href="#/mural">Añadir un mural</a>`;
 
 V.mural = () => `<a class="atras" href="#/murales">← Volver</a><h1>Nuevo mural</h1>
@@ -583,11 +602,13 @@ V.dossier = () => {
 
 V.ajustes = () => {
   const a = E.ajustes, o = a.oferta;
-  const campo = (id, et, val, tipo = 'text', ph = '') => `<label for="${id}">${et}</label><input id="${id}" type="${tipo}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off">`;
+  const sinCorrector = ' autocapitalize="none" autocorrect="off" spellcheck="false"';
+  const extra = { tel: ' inputmode="tel"', email: ' inputmode="email"' + sinCorrector };
+  const campo = (id, et, val, tipo = 'text', ph = '', mas = '') => `<label for="${id}">${et}</label><input id="${id}" type="${tipo}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off"${extra[tipo] || mas}>`;
   return `<a class="atras" href="#/mas">← Volver</a><h1>Ajustes</h1>
     <h2>Tus datos</h2>
     ${campo('a-nombre', 'Tu nombre o nombre artístico', a.nombre)}${campo('a-whatsapp', 'Tu WhatsApp', a.whatsapp, 'tel', '600 000 000')}
-    ${campo('a-web', 'Tu web (la página de murales)', a.web, 'text', 'tuweb.com/murales')}${campo('a-instagram', 'Tu Instagram', a.instagram, 'text', 'usuario')}${campo('a-email', 'Tu correo', a.email, 'email')}
+    ${campo('a-web', 'Tu web (la página de murales)', a.web, 'text', 'tuweb.com/murales', sinCorrector)}${campo('a-instagram', 'Tu Instagram', a.instagram, 'text', 'usuario', sinCorrector)}${campo('a-email', 'Tu correo', a.email, 'email')}
     <h2>Tu oferta (sale en cartas y dossier)</h2>
     <div class="nota">Revisa estos textos: son una propuesta inicial y tienen que ser lo que tú ofreces de verdad.</div>
     ${campo('o-precio', 'Precio desde (€, sin IVA)', o.precio)}${campo('o-duracion', 'Duración habitual', o.duracion)}${campo('o-garantia', 'Garantía', o.garantia)}
@@ -608,9 +629,12 @@ function pinta() {
   const [, ruta = 'favoritos', a, b] = location.hash.split('/');
   const vista = V[ruta] || V.favoritos;
   if (pinta.ruta !== location.hash && !['calle', 'mural'].includes(ruta)) FORM = {};
+  // Al repintar la misma pantalla, las secciones desplegables siguen abiertas o cerradas como estaban.
+  const abiertos = pinta.ruta === location.hash ? [...document.querySelectorAll('#vista details')].map((d) => d.open) : [];
   pinta.ruta = location.hash;
   if (MAPA) { MAPA.remove(); MAPA = null; }
   $('#vista').innerHTML = vista(a && decodeURIComponent(a), b && decodeURIComponent(b));
+  document.querySelectorAll('#vista details').forEach((d, i) => { if (i < abiertos.length) d.open = abiertos[i]; });
   // Un contacto (o una plantilla para él) sigue en la pestaña de la que vino.
   if (RUTAS[ruta]) pinta.tab = RUTAS[ruta];
   const tab = ruta === 'lead' || (ruta === 'plantilla' && b) ? pinta.tab || 'favoritos' : RUTAS[ruta] || 'mas';
@@ -668,11 +692,10 @@ const A = {
   espera(el) { espera(el.dataset.id, el.dataset.canal); },
   ruta() {
     const ls = embudo().contactar.filter((l) => l.lat || l.direccion);
-    hoja(`<h3>Ruta de visitas</h3><p class="peq">Elige a quién quieres visitar hoy (hasta 9). Se abrirá Google Maps con todas las paradas.</p>
+    hoja(`<h3>Ruta de visitas</h3><p class="peq">Elige a quién quieres visitar hoy (hasta 9). Se abrirá Google Maps con todas las paradas. Con la app de Google Maps caben 9 paradas; en el navegador, solo 3.</p>
       ${ls.map((l, i) => `<label class="marca"><input type="checkbox" data-id="${esc(l.id)}"${i < 6 ? ' checked' : ''}><span><b>${esc(l.nombre)}</b><small>${esc(l.zona || (l.direccion || '').split(';')[0])}</small></span></label>`).join('')}
       <div id="h-err" class="err"></div>
-      <button class="bt pri" data-a="ruta-ok" style="margin-top:12px">Abrir en Google Maps</button><button class="bt sec" data-a="cerrar">Cancelar</button>
-      <p class="peq">Con la app de Google Maps caben 9 paradas; en el navegador, solo 3.</p>`);
+      <button class="bt pri" data-a="ruta-ok" style="margin-top:12px">Abrir en Google Maps</button><button class="bt sec" data-a="cerrar">Cancelar</button>`);
   },
   'ruta-ok'() {
     const elegidos = [...document.querySelectorAll('#hoja input[type=checkbox]:checked')].map((c) => lead(c.dataset.id)).filter(Boolean);
@@ -702,20 +725,24 @@ const A = {
   calendario(el, ev) {
     const l = lead(idActual());
     if (!l || !l.proxima) return ev.preventDefault();
+    const clave = l.id + '|' + l.proxima + '|' + l.etapa;
+    if (preparaCalendario.listo === clave) return;  // el enlace abre el .ics que sirve el service worker
+    ev.preventDefault();
     if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {  // sin service worker (Safari sin instalar): archivo directo
-      ev.preventDefault(); location.href = URL.createObjectURL(new Blob([textoCalendario(l)], { type: 'text/calendar' })); return;
+      location.href = URL.createObjectURL(new Blob([textoCalendario(l)], { type: 'text/calendar' })); return;
     }
-    if (preparaCalendario.listo !== l.id + '|' + l.proxima + '|' + l.etapa) { ev.preventDefault(); preparaCalendario(l).then(() => { location.href = urlCalendario(l); }); }
+    preparaCalendario(l).then(() => { if (preparaCalendario.listo === clave) location.href = urlCalendario(l); else aviso('Cierra la app y vuelve a abrirla para añadirlo al calendario'); });
   },
+
   'pon-ig'() {
     const l = lead(idActual());
     hoja(`<h3>Instagram de ${esc(l.nombre)}</h3><p class="peq">Escribe su usuario o pega el enlace de su perfil.</p>
-      <label for="h-ig">Usuario de Instagram</label><input id="h-ig" type="text" value="${esc(l.instagram || '')}" placeholder="@usuario" autocomplete="off" autocapitalize="none">
+      <label for="h-ig">Usuario de Instagram</label><input id="h-ig" type="text" value="${esc(l.instagram || '')}" placeholder="@usuario" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
       <button class="bt pri" data-a="pon-ig-ok" data-id="${esc(l.id)}" style="margin-top:12px">Guardar</button><button class="bt sec" data-a="cerrar">Cancelar</button>`);
   },
   'pon-ig-ok'(el) { const v = igLimpio($('#h-ig').value); cambia(el.dataset.id, (o) => (o.instagram = v)); cierraHoja(); pinta(); aviso(v ? 'Instagram guardado' : 'Instagram quitado'); },
   atras() { if (history.length > 1) history.back(); else ir('#/favoritos'); },
-  cerca() { if (MAPA) { aviso('Buscando tu ubicación…'); MAPA.locate({ setView: true, maxZoom: 16 }); } else aviso($('#mapa') ? 'El mapa aún está cargando' : 'El mapa no está disponible'); },
+  cerca() { if (MAPA) { aviso('Buscando tu ubicación…'); MAPA.locate({ setView: true, maxZoom: 15 }); } else aviso($('#mapa') ? 'El mapa aún está cargando' : 'El mapa no está disponible'); },
   ok() { const f = hoja._ok; cierraHoja(); if (f) f(); },
 
   toque(el) {
@@ -744,8 +771,11 @@ const A = {
     cierraHoja(); pinta(); aviso('Apuntado');
   },
   etapa(el) {
-    const e = el.dataset.e;
-    cambia(idActual(), (o) => { o.etapa = e; o.proxima = e === 'propuesta' ? masDias(7) : e === 'esperando' ? masDias(14) : null; anota(o, e === 'esperando' ? 'Vuelve a seguimiento' : ETAPAS[e]); });
+    let e = el.dataset.e;
+    const l = lead(idActual()), vuelve = e === 'esperando';
+    // Al reabrir un contacto cerrado vuelve a la etapa que tenía: si contestaron, a «Han contestado» o a «Propuesta enviada».
+    if (vuelve && l && l.solicitud) e = l.log.some((x) => x.t === ETAPAS.propuesta) ? 'propuesta' : 'solicitud';
+    cambia(idActual(), (o) => { o.etapa = e; o.proxima = e === 'propuesta' ? masDias(7) : e === 'solicitud' ? masDias(2) : e === 'esperando' ? masDias(14) : null; anota(o, vuelve ? 'Vuelve a seguimiento' : ETAPAS[e]); });
     pinta(); aviso(ETAPAS[e]);
   },
   descarta() { cambia(idActual(), (o, l) => (o.descartado = !l.descartado)); pinta(); },
@@ -761,7 +791,7 @@ const A = {
     const id = idActual(), l = lead(id);
     confirma('Eliminar', `Se borrará «${l.nombre}» y su historial.`, 'Eliminar', async () => {
       if (l.fotoId) { try { await bd.borrar('fotos', l.fotoId); } catch (e) { return aviso('No se pudo borrar. Cierra la app y vuelve a abrirla'); } delete fotos[l.fotoId]; }
-      delete E.propios[id]; guardar(); ir('#/mapa');
+      delete E.propios[id]; guardar(); ir('#/favoritos');
     });
   },
   persona() {
@@ -830,7 +860,8 @@ const A = {
     E.propios[id] = { ...BASE(), id, nombre, tipo: FORM.tipo, segmento: seg, zona: FORM.zona || '', direccion: dir, cp: cpDe(dir), telefono: (FORM.tel || '').trim(), lat: FORM.lat, lng: FORM.lng,
       superficie: FORM.superficie, tam: FORM.tam, pintadas: !!FORM.pintadas, noticia: !!FORM.noticia, referido: !!FORM.referido, viviendas: FORM.viv || '',
       notas: FORM.obs || '', fotoId, creado: iso(), fav: true };
-    guardar(); FORM = {}; ir('#/lead/' + id); aviso('Guardado en favoritos');
+    // «Volver» desde el contacto nuevo lleva a Favoritos, no al formulario vacío de Calle.
+    guardar(); FORM = {}; history.replaceState(null, '', '#/favoritos'); location.hash = '#/lead/' + id; aviso('Guardado en favoritos');
   },
   async 'guarda-mural'() {
     leeForm();
@@ -935,6 +966,14 @@ document.addEventListener('change', async (ev) => {
 });
 document.addEventListener('focusout', (ev) => {
   if (ev.target.id === 'notas' && location.hash.startsWith('#/lead/')) { const v = ev.target.value, l = lead(idActual()); if (l && v !== l.notas) cambia(idActual(), (o) => (o.notas = v)); }
+  if (ev.target.id === 'prox' && location.hash.startsWith('#/lead/')) pinta();  // al cerrar el selector de fecha, la página y el punto de la pestaña se ponen al día
+});
+// Al tocar el buscador de la lista, sube arriba del todo para que los resultados se vean entre él y el teclado.
+document.addEventListener('focusin', (ev) => {
+  if (ev.target.id !== 'q') return;
+  const sube = () => document.activeElement === ev.target && window.scrollTo(0, window.scrollY + ev.target.getBoundingClientRect().top - parseFloat(getComputedStyle($('#vista')).paddingTop) + 8);
+  sube();  // y otra vez cuando el teclado ya está abierto, porque iOS a veces centra el campo
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(sube, 0), { once: true });
 });
 document.addEventListener('input', (ev) => {
   if (ev.target.id !== 'q') return;
@@ -975,7 +1014,7 @@ async function carga(url) { try { const r = await fetch(url, { cache: 'no-cache'
   DATOS_FECHA = (senales && senales.actualizado) || (semilla && semilla.actualizado) || '';
   SEMILLA_FECHA = (semilla && semilla.actualizado) || '';
   limpiaAntiguos();
-  if (!location.hash) location.hash = '#/favoritos';
+  if (!location.hash) history.replaceState({ vista: 1 }, '', '#/favoritos');  // sin «hashchange», que cerraría la pregunta «¿Has contactado?»
   if (!history.state) history.replaceState({ vista: 1 }, '');
   pinta();
   preguntaPendiente();

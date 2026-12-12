@@ -38,10 +38,15 @@ The app is only meant to be used on a phone, from the home-screen icon.
 
 - **Contact page:** a fixed bar at the bottom with Llamar, Escribir and Cómo llegar, and one "Apuntar contacto" button that opens the list of what she did.
 - **"¿Has contactado?":** after she taps call, opens her mail or WhatsApp from a template, or opens a contact's Instagram, the app asks on her return whether it happened and logs it. For calls there is also "No contestaron", which sets a retry in three days.
-- **Calendar:** "Añadir al calendario" next to a follow-up date creates an all-day event with a 9:00 reminder.
+- **Calendar:** "Añadir al calendario" next to a follow-up date opens the iPhone's own "Add to Calendar" sheet with an all-day event and a 9:00 reminder. iOS only does this for a real calendar file, so the page writes the event into a small cache (`murales-cal`) and the service worker answers `seguimiento.ics` from it; nothing about the contact goes into a web address or leaves the phone.
+- **Printing:** an app opened from the home-screen icon cannot print on iOS (`window.print()` does nothing there). The print buttons say so instead of staying silent. Printing works when the site is opened in Safari, but Safari keeps its own separate data.
+- **Weak signal:** the app asks the network first, and after 2.5 seconds without an answer it opens from the copy saved on the phone and refreshes that copy in the background.
+- **Keyboard:** while she types, the tab bar and the contact action bar step aside, and bottom sheets sit above the keyboard.
 - **Ruta de visitas:** under her favourites to contact, she ticks up to nine and Google Maps opens with all the stops, ordered nearest-first.
 - **Backup banner:** once she has data and no backup in the last seven days, the first tab shows "Guarda una copia de tus datos" with one button. "Ahora no" hides it for three days.
 - **iPhone details:** content keeps clear of the notch and home bar, text fields don't trigger zoom, and buttons are sized for a thumb.
+
+Tested on the iOS Simulator (iPhone 18 Pro and iPhone SE, iOS 27), in Safari and from the home-screen icon. Real calls, the camera, Mail, WhatsApp, Instagram and Google Maps apps can only be checked on her phone.
 
 ## How the ranking works
 
