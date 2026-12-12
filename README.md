@@ -17,7 +17,7 @@ A free phone web app, in Spanish, that gives a mural artist a short weekly list 
 | `tools/build_seed.py` | Rebuilds `semilla.json` from the report's contact tables. |
 | `tools/geocode.py` | Adds map coordinates to `semilla.json` (run it after `build_seed.py`; results are cached). |
 | `tools/instagram.py` | Adds each organisation's Instagram handle to `semilla.json`, read from the Instagram link on its own home page (run it last; results are cached). |
-| `tools/make_icons.py` | Redraws the app icon. |
+| `tools/make_icons.py` | Rebuilds the app icon from her Palau Nacional garage-door mural (`tools/icono-mural.jpg`). Needs Pillow. |
 | `tools/make_drips.py` | Redraws the paint-drip edges and splatters (`app/gotas.css`). |
 | `reports/`, `design/`, `research_notes/` | The research report, the design and the raw notes behind them. Kept on the builder's computer only: they are excluded from the repository because they name individual contacts. `tools/build_seed.py` needs the report, so it only runs where those folders exist. |
 

@@ -1,7 +1,7 @@
 /* Guarda la app para que funcione sin conexión. Los datos (data/*.json) se piden primero a la red. */
-const CACHE = 'murales-v16';
+const CACHE = 'murales-v17';
 const CAL = 'murales-cal';  // el evento de calendario que deja la página (ver «seguimiento.ics» abajo)
-const BASE = ['./', 'index.html', 'styles.css', 'gotas.css', 'fonts/PermanentMarker-Regular.ttf', 'app.js', 'plantillas.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'img/banda-top.jpg', 'img/banda-mapa.jpg', 'img/banda-calle.jpg', 'img/banda-mas.jpg', 'data/semilla.json', 'data/senales.json'];
+const BASE = ['./', 'index.html', 'styles.css', 'gotas.css', 'fonts/PermanentMarker-Regular.ttf', 'app.js', 'plantillas.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'img/banda-top.jpg', 'img/banda-mapa.jpg', 'img/banda-calle.jpg', 'img/banda-mas.jpg', 'data/semilla.json', 'data/senales.json'];
 let PRISA = 0;  // hasta esta hora, con mala cobertura, se responde con lo guardado sin esperar a la red
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())));
