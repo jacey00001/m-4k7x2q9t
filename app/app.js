@@ -148,6 +148,8 @@ function tarjeta(l) {
 }
 const mapa = (l) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.lat ? `${l.lat},${l.lng}` : `${l.nombre} ${l.direccion || ''} Barcelona`)}`;
 const calle360 = (l) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${l.lat}%2C${l.lng}`;
+const igLimpio = (t) => String(t || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '').replace(/[^A-Za-z0-9_.]/g, '');
+const igUrl = (l) => `https://www.instagram.com/${encodeURIComponent(igLimpio(l.instagram))}/`;
 const telLimpio = (t) => String(t || '').replace(/[^\d+]/g, '');
 function waNumero(t) { const n = telLimpio(t).replace(/^\+/, ''); return n.length === 9 ? '34' + n : n; }
 function miEnlace() {
@@ -285,12 +287,15 @@ V.lead = (id) => {
       ${!bloq && l.telefono ? `<dt>Teléfono</dt><dd>${esc(l.telefono)}</dd>` : ''}
       ${!bloq && l.emails && l.emails.length ? `<dt>Correo</dt><dd>${l.emails.map(esc).join('<br>')}</dd>` : ''}
       ${l.web ? `<dt>Web</dt><dd><a href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.web.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
-      ${l.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(l.instagram)}/" target="_blank" rel="noopener">@${esc(l.instagram)}</a></dd>` : ''}
+      ${l.instagram ? `<dt>Instagram</dt><dd><a href="${igUrl(l)}" target="_blank" rel="noopener">@${esc(igLimpio(l.instagram))}</a></dd>` : ''}
       ${l.superficie ? `<dt>Superficie</dt><dd>${esc(SUPERFICIES[l.superficie])}${l.tam ? ' · ' + esc(TAMS[l.tam]) : ''}${l.pintadas ? ' · con pintadas' : ''}</dd>` : ''}
     </dl></div>
     <div class="fila"><a class="bt sec" href="${esc(mapa(l))}" target="_blank" rel="noopener">Cómo llegar</a>
     ${l.lat ? `<a class="bt sec" href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>` : ''}</div>
-    <a class="bt sec" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar en la web</a>
+    <div class="fila">${l.instagram ? `<a class="bt sec" href="${igUrl(l)}" target="_blank" rel="noopener">Instagram</a>`
+      : `<a class="bt sec" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona instagram')}" target="_blank" rel="noopener">Buscar Instagram</a>`}
+    <a class="bt sec" href="https://www.google.com/search?q=${encodeURIComponent(l.nombre + ' Barcelona contacto')}" target="_blank" rel="noopener">Buscar web</a></div>
+    ${bloq ? '' : `<p class="peq"><a href="#" data-a="pon-ig">${l.instagram ? 'Cambiar su Instagram' : 'Añadir su Instagram'}</a></p>`}
     ${!bloq && l.responsable && !l.personas.length ? `<p class="peq">Su web publica quién es la persona responsable. Mírala en la fuente y añádela en Personas cuando hables con ella.</p>` : ''}
     <details><summary>${s.pts} puntos · por qué</summary><ul class="log">${s.razones.map(([p, t]) => `<li>${p > 0 ? '+' : ''}${p} · ${esc(t)}</li>`).join('') || '<li>Sin señales todavía.</li>'}</ul></details>
     ${bloque}
@@ -369,7 +374,7 @@ function globo(l) {
   return `${cab}${l.direccion ? '<br>' + esc(l.direccion.split(';')[0]) : ''}${l.telefono ? '<br>Tel. ' + esc(l.telefono) : ''}${l.emails && l.emails[0] ? '<br>' + esc(l.emails[0]) : ''}
     <br><button class="bt sec fav-globo" data-a="fav" data-id="${esc(l.id)}">${l.fav ? '★ En favoritos' : '☆ Añadir a favoritos'}</button>
     <span class="pl ${COLOR_ETAPA[l.etapa]}">${esc(ETAPAS[l.etapa])}</span>
-    <br><a href="#/lead/${esc(l.id)}">Abrir ficha</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>`;
+    <br><a href="#/lead/${esc(l.id)}">Abrir ficha</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Cómo llegar</a> · <a href="${calle360(l)}" target="_blank" rel="noopener">Ver la calle</a>${l.instagram ? ` · <a href="${igUrl(l)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
 }
 const pinMenor = (l) => ['aparcamientos', 'garajes'].includes(l.origen) && l.etapa === 'nuevo' && !l.fav;
 const estiloPin = (l) => ({ radius: pinMenor(l) ? 5 : l.fav ? 10 : 9, color: l.fav ? '#e8c24a' : '#fff', weight: l.fav ? 4 : pinMenor(l) ? 1 : 2, fillColor: COLOR_PIN(l), fillOpacity: pinMenor(l) ? 0.7 : 0.95 });
@@ -566,6 +571,13 @@ const A = {
     else pinta();
   },
   'mas-sug'() { SUG.n += 15; pinta(); },
+  'pon-ig'() {
+    const l = lead(idActual());
+    hoja(`<h3>Instagram de ${esc(l.nombre)}</h3><p class="peq">Escribe su usuario o pega el enlace de su perfil.</p>
+      <label for="h-ig">Usuario de Instagram</label><input id="h-ig" type="text" value="${esc(l.instagram || '')}" placeholder="@usuario" autocomplete="off" autocapitalize="none">
+      <button class="bt pri" data-a="pon-ig-ok" data-id="${esc(l.id)}" style="margin-top:12px">Guardar</button><button class="bt sec" data-a="cerrar">Cancelar</button>`);
+  },
+  'pon-ig-ok'(el) { const v = igLimpio($('#h-ig').value); cambia(el.dataset.id, (o) => (o.instagram = v)); cierraHoja(); pinta(); aviso(v ? 'Instagram guardado' : 'Instagram quitado'); },
   atras() { if (history.length > 1) history.back(); else ir('#/favoritos'); },
   cerca() { if (MAPA) { aviso('Buscando tu ubicación…'); MAPA.locate({ setView: true, maxZoom: 16 }); } },
   ok() { const f = hoja._ok; cierraHoja(); if (f) f(); },
