@@ -437,6 +437,8 @@ V.calle = () => {
     <label for="dir">Dirección</label><input id="dir" type="text" value="${esc(FORM.dir || '')}" placeholder="Calle y número" autocomplete="off">
     <label for="nom">Nombre (opcional)</label><input id="nom" type="text" value="${esc(FORM.nom || '')}" placeholder="Garaje de la finca, Bar La Plaça" autocomplete="off">
     <label for="tel">Teléfono o WhatsApp del cartel (opcional)</label><input id="tel" type="tel" value="${esc(FORM.tel || '')}" placeholder="600 000 000" autocomplete="off" inputmode="tel">
+    <label for="web">Web (opcional)</label><input id="web" type="text" value="${esc(FORM.web || '')}" placeholder="subar.com" autocomplete="off" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <label for="ig">Instagram (opcional)</label><input id="ig" type="text" value="${esc(FORM.ig || '')}" placeholder="@usuario" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
     <label>Qué es</label>${chips('tipo', { comunidad: 'Garaje de comunidad', parking: 'Aparcamiento privado', restaurante: 'Restaurante o bar', hotel: 'Hotel', tienda: 'Tienda', particular: 'Casa particular', otro: 'Otro' }, FORM.tipo)}
     <label>Superficie</label>${chips('superficie', SUPERFICIES, FORM.superficie)}
     <label>Tamaño aproximado</label>${chips('tam', TAMS, FORM.tam)}
@@ -857,11 +859,15 @@ const A = {
     if (!dir && !nom) return ($('#err').textContent = 'Escribe al menos la dirección o un nombre.');
     const nombre = nom || (FORM.tipo === 'comunidad' ? 'Garaje · ' : '') + dir;
     if (E.noContactar.some((x) => x.clave === norm(nombre))) return ($('#err').textContent = 'Está en tu lista de No contactar.');
+    // La web se guarda como enlace completo; si no parece una dirección web, no se guarda nada y se avisa.
+    let web = (FORM.web || '').trim();
+    if (web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+    if (web && !/^https?:\/\/[^\s/?#:@]+\.[^\s/?#:@]+(:\d+)?([/?#]\S*)?$/i.test(web)) return ($('#err').textContent = 'La web no parece correcta. Corrígela o déjala vacía.');
     let fotoId = null;
     if (FORM.foto) try { fotoId = await guardaFoto(FORM.foto); } catch (e) { return aviso('No se pudo guardar la foto. Vuelve a intentarlo'); }
     const id = 'p-' + Date.now().toString(36);
     const seg = ['restaurante', 'hotel'].includes(FORM.tipo) ? 'hosteleria' : FORM.tipo === 'tienda' ? 'comercio' : 'garajes';
-    E.propios[id] = { ...BASE(), id, nombre, tipo: FORM.tipo, segmento: seg, zona: FORM.zona || '', direccion: dir, cp: cpDe(dir), telefono: (FORM.tel || '').trim(), lat: FORM.lat, lng: FORM.lng,
+    E.propios[id] = { ...BASE(), id, nombre, tipo: FORM.tipo, segmento: seg, zona: FORM.zona || '', direccion: dir, cp: cpDe(dir), telefono: (FORM.tel || '').trim(), web, instagram: igLimpio(FORM.ig), lat: FORM.lat, lng: FORM.lng,
       superficie: FORM.superficie, tam: FORM.tam, pintadas: !!FORM.pintadas, noticia: !!FORM.noticia, referido: !!FORM.referido, viviendas: FORM.viv || '',
       notas: FORM.obs || '', fotoId, creado: iso(), fav: true };
     // «Volver» desde el contacto nuevo lleva a Favoritos, no al formulario vacío de Calle.

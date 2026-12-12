@@ -29,7 +29,7 @@ A free phone web app, in Spanish, that gives a mural artist a short weekly list 
   - *Cerrados*: won and lost.
   - Each contact in progress has a next date (14 days after a contact, 7 after a proposal) that she can change. An orange dot on the tab and on the switch shows when something is due or someone has answered.
 - **Mapa**: every opportunity as a pin, with address, phone and email in the pop-up and a button to save it as a favourite (favourites get a gold ring). There is also a searchable list for the ones with no published address.
-- **Calle**: add something seen on the street with a photo, location and, if visible, the phone number on the sign. It is saved straight into her favourites.
+- **Calle**: add something seen on the street with a photo, location and, if visible, the phone number on the sign, plus an optional website and Instagram. It is saved straight into her favourites.
 - **Más**: her finished murals, templates and letters, the printable dossier, settings and backup, and the rules.
 
 ## Built for her iPhone
