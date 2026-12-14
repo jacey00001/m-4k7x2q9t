@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-14",
  "fallos": [],
  "leads": [
   {
@@ -53,6 +53,58 @@
    "porQue": "Noticia del 10/12/2026 en Restauración News. Lee el artículo para ver quién abre y dónde.",
    "origenTxt": "Titular y enlace de Restauración News.",
    "visto": "2026-12-12"
+  },
+  {
+   "emails": [],
+   "telefono": "",
+   "web": "https://barcelonasecreta.com/alta-cuina-oberta-restaurantes-menu-45-euros-barcelona/",
+   "instagram": "",
+   "nota": "",
+   "fuente": [
+    "https://barcelonasecreta.com/alta-cuina-oberta-restaurantes-menu-45-euros-barcelona/"
+   ],
+   "verificado": true,
+   "prioridad": 3,
+   "responsable": false,
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "id": "f-n-1ba3c49ade",
+   "origen": "noticias",
+   "nombre": "173 restaurantes de cocina de autor con menú a 45 euros y bebida incluida: de Fismuler a Ca l’I",
+   "tipo": "restaurante",
+   "segmento": "hosteleria",
+   "noticia": true,
+   "fecha": "2026-12-14",
+   "porQue": "Noticia del 14/12/2026 en Barcelona Secreta. Lee el artículo para ver quién abre y dónde.",
+   "origenTxt": "Titular y enlace de Barcelona Secreta.",
+   "visto": "2026-12-14"
+  },
+  {
+   "emails": [],
+   "telefono": "",
+   "web": "https://www.hosteltur.com/180579_barcelona-suma-un-nuevo-hotel-boutique-de-5-estrellas-tras-una-inversion-de-95-meur.html",
+   "instagram": "",
+   "nota": "",
+   "fuente": [
+    "https://www.hosteltur.com/180579_barcelona-suma-un-nuevo-hotel-boutique-de-5-estrellas-tras-una-inversion-de-95-meur.html"
+   ],
+   "verificado": true,
+   "prioridad": 3,
+   "responsable": false,
+   "zona": "",
+   "direccion": "",
+   "cp": "",
+   "id": "f-n-535778a76c",
+   "origen": "noticias",
+   "nombre": "Barcelona suma un nuevo hotel boutique de 5 estrellas tras una inversión de 9,5 M€",
+   "tipo": "hotel",
+   "segmento": "hosteleria",
+   "noticia": true,
+   "fecha": "2026-12-14",
+   "porQue": "Noticia del 14/12/2026 en Hosteltur. Lee el artículo para ver quién abre y dónde.",
+   "origenTxt": "Titular y enlace de Hosteltur.",
+   "visto": "2026-12-14"
   },
   {
    "emails": [],
