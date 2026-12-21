@@ -100,7 +100,15 @@
   "f-g-3170f0de6b": "2026-12-12",
   "f-g-ccec9f33d9": "2026-12-12",
   "f-n-1ba3c49ade": "2026-12-14",
-  "f-n-535778a76c": "2026-12-14"
+  "f-n-535778a76c": "2026-12-14",
+  "f-n-ce8db62afc": "2026-12-21",
+  "f-n-f31e918529": "2026-12-21",
+  "f-n-9e588f5219": "2026-12-21",
+  "f-n-0a44e9e6ae": "2026-12-21",
+  "f-e-baa98e9f8d": "2026-12-21",
+  "f-e-d6de62a542": "2026-12-21",
+  "f-e-02bcb40404": "2026-12-21",
+  "f-e-a29e545b9b": "2026-12-21"
  },
  "geo": {
   "Carrer Balmes 14, Badalona, España": [
@@ -477,9 +485,25 @@
   "Marina 191, L'Hospitalet de Llobregat, España": [
    41.350997,
    2.110985
+  ],
+  "Carrer Entenca 158, Barcelona, España": [
+   41.386805,
+   2.141236
+  ],
+  "Carrer Bordeus 2, Barcelona, España": [
+   41.388412,
+   2.142051
+  ],
+  "Carrer Bobila 3, Barcelona, España": [
+   41.37341,
+   2.158782
+  ],
+  "Carrer Lepant 270, Barcelona, España": [
+   41.404201,
+   2.177158
   ]
  },
- "ultima": "2026-12-14",
+ "ultima": "2026-12-21",
  "hoteles": [
   "HB-005127",
   "HB-005122",
