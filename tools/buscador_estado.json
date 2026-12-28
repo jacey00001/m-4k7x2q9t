@@ -108,7 +108,16 @@
   "f-e-baa98e9f8d": "2026-12-21",
   "f-e-d6de62a542": "2026-12-21",
   "f-e-02bcb40404": "2026-12-21",
-  "f-e-a29e545b9b": "2026-12-21"
+  "f-e-a29e545b9b": "2026-12-21",
+  "f-n-4ed2ff4f94": "2026-12-28",
+  "f-n-a8bfc97037": "2026-12-28",
+  "f-e-5779c0e55a": "2026-12-28",
+  "f-e-42f685ff34": "2026-12-28",
+  "f-e-92faaee1eb": "2026-12-28",
+  "f-e-a3a5ab3cda": "2026-12-28",
+  "f-e-63f39bb74b": "2026-12-28",
+  "f-e-b7251cf32a": "2026-12-28",
+  "f-e-53af464dc0": "2026-12-28"
  },
  "geo": {
   "Carrer Balmes 14, Badalona, España": [
@@ -501,9 +510,37 @@
   "Carrer Lepant 270, Barcelona, España": [
    41.404201,
    2.177158
+  ],
+  "Carrer Aribau 168, Barcelona, España": [
+   41.491794,
+   2.351609
+  ],
+  "Carrer Farell 17, Barcelona, España": [
+   41.372552,
+   2.14391
+  ],
+  "Carrer Carretes 63, Barcelona, España": [
+   41.376799,
+   2.168496
+  ],
+  "Carrer Hortensia 22, Esplugues de Llobregat, España": [
+   41.371157,
+   2.098888
+  ],
+  "Carrer Aribau 205, Barcelona, España": [
+   41.396057,
+   2.149027
+  ],
+  "Ronda Sant Antoni 5, Barcelona, España": [
+   41.379457,
+   2.162859
+  ],
+  "Carrer Numancia 185, Barcelona, España": [
+   41.390882,
+   2.131032
   ]
  },
- "ultima": "2026-12-21",
+ "ultima": "2026-12-28",
  "hoteles": [
   "HB-005127",
   "HB-005122",
